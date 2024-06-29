@@ -275,6 +275,7 @@ DROP TABLE IF EXISTS `feedschedule`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `feedschedule` (
   `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `ProfileId` int(11) DEFAULT NULL,
   `ProfileName` varchar(255) NOT NULL,
   `IsWeekly` tinyint(1) NOT NULL,
   `IsDaily` tinyint(1) NOT NULL,
@@ -431,4 +432,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-05-30 21:34:39
+-- Dump completed on 2024-06-29 22:05:21
