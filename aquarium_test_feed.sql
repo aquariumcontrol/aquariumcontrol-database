@@ -36,7 +36,10 @@ CREATE TABLE `ballingdosinglog` (
 LOCK TABLES `ballingdosinglog` WRITE;
 /*!40000 ALTER TABLE `ballingdosinglog` DISABLE KEYS */;
 INSERT INTO `ballingdosinglog` VALUES
-('2022-04-11 09:00:00',1,0.5);
+('2024-07-25 17:47:27',1,0.5),
+('2024-07-25 17:45:47',2,0.5),
+('2024-07-25 17:44:07',3,0.5),
+('2024-07-25 17:42:27',4,0.5);
 /*!40000 ALTER TABLE `ballingdosinglog` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -129,7 +132,76 @@ INSERT INTO `feedlog` VALUES
 ('2022-04-11 09:00:00',5.5,'Test',1),
 ('2024-06-30 09:33:00',100,'testOneTime',1),
 ('2024-06-30 09:33:25',100,'testOneTime',1),
-('2024-06-30 09:34:29',100,'testOneTime',1);
+('2024-06-30 09:34:29',100,'testOneTime',1),
+('2024-06-30 10:50:25',100,'testOneTime',1),
+('2024-06-30 10:50:27',46,'testRepeat',2),
+('2024-06-30 10:50:42',100,'testOneTime',1),
+('2024-06-30 10:50:44',46,'testRepeat',2),
+('2024-07-02 05:18:51',100,'testOneTime',1),
+('2024-07-02 05:18:53',46,'testRepeat',2),
+('2024-07-02 05:35:58',100,'testOneTime',1),
+('2024-07-02 05:36:00',46,'testRepeat',2),
+('2024-07-07 14:23:03',100,'testOneTime',1),
+('2024-07-07 14:23:05',46,'testRepeat',2),
+('2024-07-08 05:16:43',100,'testOneTime',1),
+('2024-07-08 05:16:45',46,'testRepeat',2),
+('2024-07-08 05:19:20',100,'testOneTime',1),
+('2024-07-08 05:19:22',46,'testRepeat',2),
+('2024-07-08 05:22:15',100,'testOneTime',1),
+('2024-07-08 05:22:17',46,'testRepeat',2),
+('2024-07-08 05:22:54',100,'testOneTime',1),
+('2024-07-08 05:22:56',46,'testRepeat',2),
+('2024-07-08 05:23:55',100,'testOneTime',1),
+('2024-07-08 05:23:57',46,'testRepeat',2),
+('2024-07-08 05:32:35',100,'testOneTime',1),
+('2024-07-08 05:34:36',100,'testOneTime',1),
+('2024-07-08 05:34:38',46,'testRepeat',2),
+('2024-07-08 05:35:09',100,'testOneTime',1),
+('2024-07-08 05:38:09',100,'testOneTime',1),
+('2024-07-08 05:39:52',100,'testOneTime',1),
+('2024-07-08 05:39:54',46,'testRepeat',2),
+('2024-07-08 05:40:56',100,'testOneTime',1),
+('2024-07-08 05:40:58',46,'testRepeat',2),
+('2024-07-08 05:47:32',100,'testOneTime',1),
+('2024-07-08 05:47:34',46,'testRepeat',2),
+('2024-07-08 05:49:26',100,'testOneTime',1),
+('2024-07-08 05:49:28',46,'testRepeat',2),
+('2024-07-08 05:50:07',100,'testOneTime',1),
+('2024-07-08 05:50:09',46,'testRepeat',2),
+('2024-07-23 06:14:36',100,'testOneTime',1),
+('2024-07-23 06:14:38',46,'testRepeat',2),
+('2024-07-25 05:10:43',100,'testOneTime',1),
+('2024-07-25 05:10:45',46,'testRepeat',2),
+('2024-07-26 18:15:35',100,'testOneTime',1),
+('2024-07-26 18:15:37',46,'testRepeat',2),
+('2024-07-26 18:21:18',100,'testOneTime',1),
+('2024-07-26 18:21:20',46,'testRepeat',2),
+('2024-07-26 18:46:13',100,'testOneTime',1),
+('2024-07-26 18:46:15',46,'testRepeat',2),
+('2024-07-26 18:55:56',100,'testOneTime',1),
+('2024-07-26 18:55:58',46,'testRepeat',2),
+('2024-07-26 19:53:59',100,'testOneTime',1),
+('2024-07-26 19:54:01',46,'testRepeat',2),
+('2024-07-26 20:19:47',100,'testOneTime',1),
+('2024-07-26 20:19:49',46,'testRepeat',2),
+('2024-07-27 10:29:33',100,'testOneTime',1),
+('2024-07-27 10:29:35',46,'testRepeat',2),
+('2024-07-27 10:35:31',100,'testOneTime',1),
+('2024-07-27 10:35:33',46,'testRepeat',2),
+('2024-07-27 10:39:37',100,'testOneTime',1),
+('2024-07-27 10:39:39',46,'testRepeat',2),
+('2024-07-27 10:40:13',100,'testOneTime',1),
+('2024-07-27 10:40:15',46,'testRepeat',2),
+('2024-07-27 10:40:53',100,'testOneTime',1),
+('2024-07-27 10:40:55',46,'testRepeat',2),
+('2024-07-28 14:01:11',100,'testOneTime',1),
+('2024-07-28 14:01:13',46,'testRepeat',2),
+('2024-07-31 06:04:43',100,'testOneTime',1),
+('2024-07-31 06:04:45',46,'testRepeat',2),
+('2024-08-01 17:11:22',100,'testOneTime',1),
+('2024-08-01 17:11:24',46,'testRepeat',2),
+('2024-08-01 18:46:30',100,'testOneTime',1),
+('2024-08-01 18:46:32',46,'testRepeat',2);
 /*!40000 ALTER TABLE `feedlog` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -265,7 +337,7 @@ CREATE TABLE `feedpatterns` (
   `Feed10APmp2` tinyint(1) DEFAULT 0,
   PRIMARY KEY (`ProfileID`),
   UNIQUE KEY `ProfileName` (`ProfileName`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -275,7 +347,8 @@ CREATE TABLE `feedpatterns` (
 LOCK TABLES `feedpatterns` WRITE;
 /*!40000 ALTER TABLE `feedpatterns` DISABLE KEYS */;
 INSERT INTO `feedpatterns` VALUES
-(1,'test',0,1,0,0,0,0,1,0,1,0,0,0,2,0,0,1,0,0,3,0,0,0,1,0,4,0,0,0,0,1,5,1,1,0,0,0,6,1,0,1,0,0,7,1,0,0,1,0,8,1,0,0,0,1,9,1,1,1,0,0,10,1,1,0,1,0,11,1,1,0,0,1,12,1,1,1,1,0,13,1,1,1,0,1,14,1,1,1,1,1,15,1,1,1,1,0,16,1,1,1,0,0,17,1,1,0,0,0,18,1,0,0,0,0,19,0,0,0,0,0);
+(1,'test',0,1,0,0,0,0,1,0,1,0,0,0,2,0,0,1,0,0,3,0,0,0,1,0,4,0,0,0,0,1,5,1,1,0,0,0,6,1,0,1,0,0,7,1,0,0,1,0,8,1,0,0,0,1,9,1,1,1,0,0,10,1,1,0,1,0,11,1,1,0,0,1,12,1,1,1,1,0,13,1,1,1,0,1,14,1,1,1,1,1,15,1,1,1,1,0,16,1,1,1,0,0,17,1,1,0,0,0,18,1,0,0,0,0,19,0,0,0,0,0),
+(2,'second',1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,1,1,1,1,1,1,1,1,1,1,1,1);
 /*!40000 ALTER TABLE `feedpatterns` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -304,7 +377,7 @@ CREATE TABLE `feedschedule` (
 LOCK TABLES `feedschedule` WRITE;
 /*!40000 ALTER TABLE `feedschedule` DISABLE KEYS */;
 INSERT INTO `feedschedule` VALUES
-('2024-06-30 09:34:31',2,'testRepeat',0,1);
+('2024-08-02 18:46:32',2,'testRepeat',0,1);
 /*!40000 ALTER TABLE `feedschedule` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -466,4 +539,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-06-30 12:43:03
+-- Dump completed on 2024-08-04 14:46:52
