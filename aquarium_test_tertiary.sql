@@ -1,8 +1,8 @@
--- MariaDB dump 10.19-11.3.2-MariaDB, for osx10.19 (arm64)
+-- MySQL dump 10.19  Distrib 10.3.39-MariaDB, for debian-linux-gnueabihf (armv7l)
 --
 -- Host: localhost    Database: aquarium_test_tertiary
 -- ------------------------------------------------------
--- Server version	11.3.2-MariaDB
+-- Server version	10.3.39-MariaDB-0+deb10u2
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -35,40 +35,7 @@ CREATE TABLE `ballingdosinglog` (
 
 LOCK TABLES `ballingdosinglog` WRITE;
 /*!40000 ALTER TABLE `ballingdosinglog` DISABLE KEYS */;
-INSERT INTO `ballingdosinglog` VALUES
-('2024-07-31 05:36:49',1,0.5),
-('2024-07-31 05:36:49',1,0.5),
-('2024-07-31 05:36:49',1,0.5),
-('2024-07-31 05:36:49',1,0.5),
-('2024-07-31 05:35:09',2,0.5),
-('2024-07-31 05:35:09',2,0.5),
-('2024-07-31 05:35:09',2,0.5),
-('2024-07-31 05:35:09',2,0.5),
-('2024-07-31 05:33:29',3,0.5),
-('2024-07-31 05:33:29',3,0.5),
-('2024-07-31 05:33:29',3,0.5),
-('2024-07-31 05:33:29',3,0.5),
-('2024-07-31 05:31:49',4,0.5),
-('2024-07-31 05:31:49',4,0.5),
-('2024-07-31 05:31:49',4,0.5),
-('2024-07-31 05:31:49',4,0.5),
-('2024-07-31 05:38:29',2,5),
-('2024-07-31 05:38:29',1,5),
-('2024-07-31 05:38:29',3,5),
-('2024-07-31 05:38:29',2,5),
-('2024-07-31 05:38:29',4,5),
-('2024-07-31 05:38:29',3,5),
-('2024-07-31 05:38:29',4,5),
-('2024-07-31 05:38:33',1,5),
-('2024-07-31 05:38:35',2,5),
-('2024-07-31 05:38:38',1,5),
-('2024-07-31 05:38:38',3,5),
-('2024-07-31 05:38:40',4,5),
-('2024-07-31 05:38:42',1,5),
-('2024-07-31 05:38:42',2,5),
-('2024-07-31 05:38:46',1,5),
-('2024-07-31 05:38:46',3,5),
-('2024-07-31 05:38:48',2,5);
+INSERT INTO `ballingdosinglog` VALUES ('2024-09-07 14:51:22',1,0.5),('2024-09-07 14:49:42',2,0.5),('2024-09-07 14:48:02',3,0.5),('2024-09-07 14:46:22',4,0.5),('2024-09-07 14:53:02',1,5),('2024-09-07 14:53:02',2,6.999),('2024-09-07 14:53:02',3,11),('2024-09-07 14:53:07',1,5),('2024-09-07 14:53:09',2,6.999),('2024-09-07 14:53:11',1,5),('2024-09-07 14:53:11',3,11),('2024-09-07 14:53:15',1,5),('2024-09-07 14:53:15',2,6.999),('2024-09-07 14:53:19',1,5),('2024-09-07 14:53:19',3,11),('2024-09-07 14:53:21',2,6.999);
 /*!40000 ALTER TABLE `ballingdosinglog` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -93,11 +60,7 @@ CREATE TABLE `ballingsetvals` (
 
 LOCK TABLES `ballingsetvals` WRITE;
 /*!40000 ALTER TABLE `ballingsetvals` DISABLE KEYS */;
-INSERT INTO `ballingsetvals` VALUES
-(1,2,5,'KH'),
-(2,3,7,'Ca'),
-(3,5,11,'Mg'),
-(5,7,13,'Spare');
+INSERT INTO `ballingsetvals` VALUES (1,2,5,'KH'),(2,3,7,'Ca'),(3,5,11,'Mg'),(4,7,13,'Spare');
 /*!40000 ALTER TABLE `ballingsetvals` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -382,8 +345,7 @@ CREATE TABLE `refill` (
 
 LOCK TABLES `refill` WRITE;
 /*!40000 ALTER TABLE `refill` DISABLE KEYS */;
-INSERT INTO `refill` VALUES
-('2024-07-28 14:01:28',2.9,0.145,0);
+INSERT INTO `refill` VALUES ('2024-09-07 10:35:52',3,0.15,0);
 /*!40000 ALTER TABLE `refill` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -410,11 +372,7 @@ CREATE TABLE `schedule` (
 
 LOCK TABLES `schedule` WRITE;
 /*!40000 ALTER TABLE `schedule` DISABLE KEYS */;
-INSERT INTO `schedule` VALUES
-('Balling','01:00:00','23:00:00',1),
-('Heating','00:00:00','23:59:00',1),
-('Refill','02:00:00','22:00:00',1),
-('Ventilation','03:00:00','21:00:00',1);
+INSERT INTO `schedule` VALUES ('Balling','01:00:00','23:00:00',1),('Heating','00:00:00','23:59:00',1),('Refill','02:00:00','22:00:00',1),('Ventilation','03:00:00','21:00:00',1);
 /*!40000 ALTER TABLE `schedule` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -473,4 +431,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-07-31  7:40:01
+-- Dump completed on 2024-09-07 17:00:34
