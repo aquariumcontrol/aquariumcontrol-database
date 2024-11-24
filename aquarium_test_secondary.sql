@@ -119,6 +119,11 @@ CREATE TABLE `feedlog` (
 
 LOCK TABLES `feedlog` WRITE;
 /*!40000 ALTER TABLE `feedlog` DISABLE KEYS */;
+INSERT INTO `feedlog` VALUES
+('2024-11-24 15:52:00',100,'test',1),
+('2024-11-24 15:52:10',100,'test',1),
+('2024-11-24 15:52:47',100,'test',1),
+('2024-11-24 15:52:57',100,'test',1);
 /*!40000 ALTER TABLE `feedlog` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -254,7 +259,7 @@ CREATE TABLE `feedpatterns` (
   `Feed10APmp2` tinyint(1) DEFAULT 0,
   PRIMARY KEY (`ProfileID`),
   UNIQUE KEY `ProfileName` (`ProfileName`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -263,6 +268,9 @@ CREATE TABLE `feedpatterns` (
 
 LOCK TABLES `feedpatterns` WRITE;
 /*!40000 ALTER TABLE `feedpatterns` DISABLE KEYS */;
+INSERT INTO `feedpatterns` VALUES
+(1,'test',0,1,0,0,0,0,1,0,1,0,0,0,2,0,0,1,0,0,3,0,0,0,1,0,4,0,0,0,0,1,5,1,1,0,0,0,6,1,0,1,0,0,7,1,0,0,1,0,8,1,0,0,0,1,9,1,1,1,0,0,10,1,1,0,1,0,11,1,1,0,0,1,12,1,1,1,1,0,13,1,1,1,0,1,14,1,1,1,1,1,15,1,1,1,1,0,16,1,1,1,0,0,17,1,1,0,0,0,18,1,0,0,0,0,19,0,0,0,0,0),
+(2,'second',1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,1,1,1,1,1,1,1,1,1,1,1,1);
 /*!40000 ALTER TABLE `feedpatterns` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -432,4 +440,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-06-29 22:05:21
+-- Dump completed on 2024-11-24 16:55:09
