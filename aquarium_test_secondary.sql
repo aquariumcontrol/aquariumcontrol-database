@@ -1,8 +1,8 @@
--- MariaDB dump 10.19-11.3.2-MariaDB, for osx10.19 (arm64)
+-- MySQL dump 10.19  Distrib 10.3.39-MariaDB, for debian-linux-gnueabihf (armv7l)
 --
 -- Host: localhost    Database: aquarium_test_secondary
 -- ------------------------------------------------------
--- Server version	11.3.2-MariaDB
+-- Server version	10.3.39-MariaDB-0+deb10u2
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -119,11 +119,7 @@ CREATE TABLE `feedlog` (
 
 LOCK TABLES `feedlog` WRITE;
 /*!40000 ALTER TABLE `feedlog` DISABLE KEYS */;
-INSERT INTO `feedlog` VALUES
-('2024-11-24 15:52:00',100,'test',1),
-('2024-11-24 15:52:10',100,'test',1),
-('2024-11-24 15:52:47',100,'test',1),
-('2024-11-24 15:52:57',100,'test',1);
+INSERT INTO `feedlog` VALUES ('2024-12-19 06:40:15',100,'test',1),('2024-12-19 06:40:24',100,'test',1),('2024-12-19 06:42:15',100,'test',1),('2024-12-19 06:42:24',100,'test',1),('2024-12-19 06:44:27',100,'test',1),('2024-12-19 06:44:36',100,'test',1),('2024-12-21 13:00:34',100,'test',1),('2024-12-21 13:00:43',100,'test',1),('2024-12-21 13:56:44',100,'test',1),('2024-12-21 13:56:53',100,'test',1);
 /*!40000 ALTER TABLE `feedlog` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -137,121 +133,121 @@ DROP TABLE IF EXISTS `feedpatterns`;
 CREATE TABLE `feedpatterns` (
   `ProfileID` int(11) NOT NULL AUTO_INCREMENT,
   `ProfileName` varchar(20) NOT NULL,
-  `Pause01Duration` tinyint(1) DEFAULT 0,
+  `Pause01Duration` smallint(6) DEFAULT 0,
   `Pause01Skimmer` tinyint(1) DEFAULT 0,
   `Pause01MPmp1` tinyint(1) DEFAULT 0,
   `Pause01MPmp2` tinyint(1) DEFAULT 0,
   `Pause01APmp1` tinyint(1) DEFAULT 0,
   `Pause01APmp2` tinyint(1) DEFAULT 0,
-  `Feed01Duration` tinyint(1) DEFAULT 0,
+  `Feed01Duration` smallint(6) DEFAULT 0,
   `Feed01Skimmer` tinyint(1) DEFAULT 0,
   `Feed01MPmp1` tinyint(1) DEFAULT 0,
   `Feed01MPmp2` tinyint(1) DEFAULT 0,
   `Feed01APmp1` tinyint(1) DEFAULT 0,
   `Feed01APmp2` tinyint(1) DEFAULT 0,
-  `Pause02Duration` tinyint(1) DEFAULT 0,
+  `Pause02Duration` smallint(6) DEFAULT 0,
   `Pause02Skimmer` tinyint(1) DEFAULT 0,
   `Pause02MPmp1` tinyint(1) DEFAULT 0,
   `Pause02MPmp2` tinyint(1) DEFAULT 0,
   `Pause02APmp1` tinyint(1) DEFAULT 0,
   `Pause02APmp2` tinyint(1) DEFAULT 0,
-  `Feed02Duration` tinyint(1) DEFAULT 0,
+  `Feed02Duration` smallint(6) DEFAULT 0,
   `Feed02Skimmer` tinyint(1) DEFAULT 0,
   `Feed02MPmp1` tinyint(1) DEFAULT 0,
   `Feed02MPmp2` tinyint(1) DEFAULT 0,
   `Feed02APmp1` tinyint(1) DEFAULT 0,
   `Feed02APmp2` tinyint(1) DEFAULT 0,
-  `Pause03Duration` tinyint(1) DEFAULT 0,
+  `Pause03Duration` smallint(6) DEFAULT 0,
   `Pause03Skimmer` tinyint(1) DEFAULT 0,
   `Pause03MPmp1` tinyint(1) DEFAULT 0,
   `Pause03MPmp2` tinyint(1) DEFAULT 0,
   `Pause03APmp1` tinyint(1) DEFAULT 0,
   `Pause03APmp2` tinyint(1) DEFAULT 0,
-  `Feed03Duration` tinyint(1) DEFAULT 0,
+  `Feed03Duration` smallint(6) DEFAULT 0,
   `Feed03Skimmer` tinyint(1) DEFAULT 0,
   `Feed03MPmp1` tinyint(1) DEFAULT 0,
   `Feed03MPmp2` tinyint(1) DEFAULT 0,
   `Feed03APmp1` tinyint(1) DEFAULT 0,
   `Feed03APmp2` tinyint(1) DEFAULT 0,
-  `Pause04Duration` tinyint(1) DEFAULT 0,
+  `Pause04Duration` smallint(6) DEFAULT 0,
   `Pause04Skimmer` tinyint(1) DEFAULT 0,
   `Pause04MPmp1` tinyint(1) DEFAULT 0,
   `Pause04MPmp2` tinyint(1) DEFAULT 0,
   `Pause04APmp1` tinyint(1) DEFAULT 0,
   `Pause04APmp2` tinyint(1) DEFAULT 0,
-  `Feed04Duration` tinyint(1) DEFAULT 0,
+  `Feed04Duration` smallint(6) DEFAULT 0,
   `Feed04Skimmer` tinyint(1) DEFAULT 0,
   `Feed04MPmp1` tinyint(1) DEFAULT 0,
   `Feed04MPmp2` tinyint(1) DEFAULT 0,
   `Feed04APmp1` tinyint(1) DEFAULT 0,
   `Feed04APmp2` tinyint(1) DEFAULT 0,
-  `Pause05Duration` tinyint(1) DEFAULT 0,
+  `Pause05Duration` smallint(6) DEFAULT 0,
   `Pause05Skimmer` tinyint(1) DEFAULT 0,
   `Pause05MPmp1` tinyint(1) DEFAULT 0,
   `Pause05MPmp2` tinyint(1) DEFAULT 0,
   `Pause05APmp1` tinyint(1) DEFAULT 0,
   `Pause05APmp2` tinyint(1) DEFAULT 0,
-  `Feed05Duration` tinyint(1) DEFAULT 0,
+  `Feed05Duration` smallint(6) DEFAULT 0,
   `Feed05Skimmer` tinyint(1) DEFAULT 0,
   `Feed05MPmp1` tinyint(1) DEFAULT 0,
   `Feed05MPmp2` tinyint(1) DEFAULT 0,
   `Feed05APmp1` tinyint(1) DEFAULT 0,
   `Feed05APmp2` tinyint(1) DEFAULT 0,
-  `Pause06Duration` tinyint(1) DEFAULT 0,
+  `Pause06Duration` smallint(6) DEFAULT 0,
   `Pause06Skimmer` tinyint(1) DEFAULT 0,
   `Pause06MPmp1` tinyint(1) DEFAULT 0,
   `Pause06APmp1` tinyint(1) DEFAULT 0,
   `Pause06MPmp2` tinyint(1) DEFAULT 0,
   `Pause06APmp2` tinyint(1) DEFAULT 0,
-  `Feed06Duration` tinyint(1) DEFAULT 0,
+  `Feed06Duration` smallint(6) DEFAULT 0,
   `Feed06Skimmer` tinyint(1) DEFAULT 0,
   `Feed06MPmp1` tinyint(1) DEFAULT 0,
   `Feed06MPmp2` tinyint(1) DEFAULT 0,
   `Feed06APmp1` tinyint(1) DEFAULT 0,
   `Feed06APmp2` tinyint(1) DEFAULT 0,
-  `Pause07Duration` tinyint(1) DEFAULT 0,
+  `Pause07Duration` smallint(6) DEFAULT 0,
   `Pause07Skimmer` tinyint(1) DEFAULT 0,
   `Pause07MPmp1` tinyint(1) DEFAULT 0,
   `Pause07MPmp2` tinyint(1) DEFAULT 0,
   `Pause07APmp1` tinyint(1) DEFAULT 0,
   `Pause07APmp2` tinyint(1) DEFAULT 0,
-  `Feed07Duration` tinyint(1) DEFAULT 0,
+  `Feed07Duration` smallint(6) DEFAULT 0,
   `Feed07Skimmer` tinyint(1) DEFAULT 0,
   `Feed07MPmp1` tinyint(1) DEFAULT 0,
   `Feed07MPmp2` tinyint(1) DEFAULT 0,
   `Feed07APmp1` tinyint(1) DEFAULT 0,
   `Feed07APmp2` tinyint(1) DEFAULT 0,
-  `Pause08Duration` tinyint(1) DEFAULT 0,
+  `Pause08Duration` smallint(6) DEFAULT 0,
   `Pause08Skimmer` tinyint(1) DEFAULT 0,
   `Pause08MPmp1` tinyint(1) DEFAULT 0,
   `Pause08MPmp2` tinyint(1) DEFAULT 0,
   `Pause08APmp1` tinyint(1) DEFAULT 0,
   `Pause08APmp2` tinyint(1) DEFAULT 0,
-  `Feed08Duration` tinyint(1) DEFAULT 0,
+  `Feed08Duration` smallint(6) DEFAULT 0,
   `Feed08Skimmer` tinyint(1) DEFAULT 0,
   `Feed08MPmp1` tinyint(1) DEFAULT 0,
   `Feed08MPmp2` tinyint(1) DEFAULT 0,
   `Feed08APmp1` tinyint(1) DEFAULT 0,
   `Feed08APmp2` tinyint(1) DEFAULT 0,
-  `Pause09Duration` tinyint(1) DEFAULT 0,
+  `Pause09Duration` smallint(6) DEFAULT 0,
   `Pause09Skimmer` tinyint(1) DEFAULT 0,
   `Pause09MPmp1` tinyint(1) DEFAULT 0,
   `Pause09MPmp2` tinyint(1) DEFAULT 0,
   `Pause09APmp1` tinyint(1) DEFAULT 0,
   `Pause09APmp2` tinyint(1) DEFAULT 0,
-  `Feed09Duration` tinyint(1) DEFAULT 0,
+  `Feed09Duration` smallint(6) DEFAULT 0,
   `Feed09Skimmer` tinyint(1) DEFAULT 0,
   `Feed09MPmp1` tinyint(1) DEFAULT 0,
   `Feed09MPmp2` tinyint(1) DEFAULT 0,
   `Feed09APmp1` tinyint(1) DEFAULT 0,
   `Feed09APmp2` tinyint(1) DEFAULT 0,
-  `Pause10Duration` tinyint(1) DEFAULT 0,
+  `Pause10Duration` smallint(6) DEFAULT 0,
   `Pause10Skimmer` tinyint(1) DEFAULT 0,
   `Pause10MPmp1` tinyint(1) DEFAULT 0,
   `Pause10MPmp2` tinyint(1) DEFAULT 0,
   `Pause10APmp1` tinyint(1) DEFAULT 0,
   `Pause10APmp2` tinyint(1) DEFAULT 0,
-  `Feed10Duration` tinyint(1) DEFAULT 0,
+  `Feed10Duration` smallint(6) DEFAULT 0,
   `Feed10Skimmer` tinyint(1) DEFAULT 0,
   `Feed10MPmp1` tinyint(1) DEFAULT 0,
   `Feed10MPmp2` tinyint(1) DEFAULT 0,
@@ -268,9 +264,7 @@ CREATE TABLE `feedpatterns` (
 
 LOCK TABLES `feedpatterns` WRITE;
 /*!40000 ALTER TABLE `feedpatterns` DISABLE KEYS */;
-INSERT INTO `feedpatterns` VALUES
-(1,'test',0,1,0,0,0,0,1,0,1,0,0,0,2,0,0,1,0,0,3,0,0,0,1,0,4,0,0,0,0,1,5,1,1,0,0,0,6,1,0,1,0,0,7,1,0,0,1,0,8,1,0,0,0,1,9,1,1,1,0,0,10,1,1,0,1,0,11,1,1,0,0,1,12,1,1,1,1,0,13,1,1,1,0,1,14,1,1,1,1,1,15,1,1,1,1,0,16,1,1,1,0,0,17,1,1,0,0,0,18,1,0,0,0,0,19,0,0,0,0,0),
-(2,'second',1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,1,1,1,1,1,1,1,1,1,1,1,1);
+INSERT INTO `feedpatterns` VALUES (1,'test',0,1,0,0,0,0,1,0,1,0,0,0,2,0,0,1,0,0,3,0,0,0,1,0,4,0,0,0,0,1,5,1,1,0,0,0,6,1,0,1,0,0,7,1,0,0,1,0,8,1,0,0,0,1,9,1,1,1,0,0,10,1,1,0,1,0,11,1,1,0,0,1,12,1,1,1,1,0,13,1,1,1,0,1,14,1,1,1,1,1,15,1,1,1,1,0,16,1,1,1,0,0,17,1,1,0,0,0,18,1,0,0,0,0,19,0,0,0,0,0),(2,'second',1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,1,1,1,1,1,1,1,1,1,1,1,1);
 /*!40000 ALTER TABLE `feedpatterns` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -377,11 +371,7 @@ CREATE TABLE `schedule` (
 
 LOCK TABLES `schedule` WRITE;
 /*!40000 ALTER TABLE `schedule` DISABLE KEYS */;
-INSERT INTO `schedule` VALUES
-('Balling','01:00:00','23:00:00',1),
-('Heating','00:00:00','23:59:00',1),
-('Refill','02:00:00','22:00:00',1),
-('Ventilation','03:00:00','21:00:00',1);
+INSERT INTO `schedule` VALUES ('Balling','01:00:00','23:00:00',1),('Heating','00:00:00','23:59:00',1),('Refill','02:00:00','22:00:00',1),('Ventilation','03:00:00','21:00:00',1);
 /*!40000 ALTER TABLE `schedule` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -440,4 +430,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-24 16:55:09
+-- Dump completed on 2024-12-21 16:02:26
