@@ -43,3 +43,4 @@ mysql aquarium_test_42 < aquarium_test_42.sql
 mysql aquarium_test_43 < aquarium_test_43.sql
 mysql aquarium_test_44 < aquarium_test_44.sql
 mysql aquarium_test_45 < aquarium_test_45.sql
+mysql aquarium_test_46 < aquarium_test_46.sql

@@ -43,4 +43,5 @@ GRANT ALL PRIVILEGES ON aquarium_test_42.* TO 'aquarium'@'localhost';
 GRANT ALL PRIVILEGES ON aquarium_test_43.* TO 'aquarium'@'localhost';
 GRANT ALL PRIVILEGES ON aquarium_test_44.* TO 'aquarium'@'localhost';
 GRANT ALL PRIVILEGES ON aquarium_test_45.* TO 'aquarium'@'localhost';
+GRANT ALL PRIVILEGES ON aquarium_test_46.* TO 'aquarium'@'localhost';
 FLUSH PRIVILEGES;
