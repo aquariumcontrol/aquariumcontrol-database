@@ -1,3 +1,4 @@
+CREATE DATABASE aquarium;
 CREATE DATABASE aquarium_test_01;
 CREATE DATABASE aquarium_test_02;
 CREATE DATABASE aquarium_test_03;
