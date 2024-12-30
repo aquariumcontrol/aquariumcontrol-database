@@ -1,4 +1,4 @@
-GRANT ALL PRIVILEGES ON aquarium TO 'aquarium'@'localhost';
+GRANT ALL PRIVILEGES ON aquarium.* TO 'aquarium'@'localhost';
 GRANT ALL PRIVILEGES ON aquarium_test_01.* TO 'aquarium'@'localhost';
 GRANT ALL PRIVILEGES ON aquarium_test_02.* TO 'aquarium'@'localhost';
 GRANT ALL PRIVILEGES ON aquarium_test_03.* TO 'aquarium'@'localhost';
