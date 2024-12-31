@@ -1,3 +1,4 @@
+mysql aquarium < aquarium.sql
 mysql aquarium_test_01 < aquarium_test_01.sql
 mysql aquarium_test_02 < aquarium_test_02.sql
 mysql aquarium_test_03 < aquarium_test_03.sql

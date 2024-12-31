@@ -1,8 +1,8 @@
--- MySQL dump 10.19  Distrib 10.3.39-MariaDB, for debian-linux-gnueabihf (armv7l)
+-- MariaDB dump 10.19-11.3.2-MariaDB, for osx10.19 (arm64)
 --
--- Host: localhost    Database: aquarium
+-- Host: localhost    Database: aquarium_test_quinary
 -- ------------------------------------------------------
--- Server version	10.3.39-MariaDB-0+deb10u2
+-- Server version	11.3.2-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -96,121 +96,121 @@ DROP TABLE IF EXISTS `feedpatterns`;
 CREATE TABLE `feedpatterns` (
   `ProfileID` int(11) NOT NULL AUTO_INCREMENT,
   `ProfileName` varchar(20) NOT NULL,
-  `Pause01Duration` smallint(6) DEFAULT 0,
+  `Pause01Duration` tinyint(1) DEFAULT 0,
   `Pause01Skimmer` tinyint(1) DEFAULT 0,
   `Pause01MPmp1` tinyint(1) DEFAULT 0,
   `Pause01MPmp2` tinyint(1) DEFAULT 0,
   `Pause01APmp1` tinyint(1) DEFAULT 0,
   `Pause01APmp2` tinyint(1) DEFAULT 0,
-  `Feed01Duration` smallint(6) DEFAULT 0,
+  `Feed01Duration` tinyint(1) DEFAULT 0,
   `Feed01Skimmer` tinyint(1) DEFAULT 0,
   `Feed01MPmp1` tinyint(1) DEFAULT 0,
   `Feed01MPmp2` tinyint(1) DEFAULT 0,
   `Feed01APmp1` tinyint(1) DEFAULT 0,
   `Feed01APmp2` tinyint(1) DEFAULT 0,
-  `Pause02Duration` smallint(6) DEFAULT 0,
+  `Pause02Duration` tinyint(1) DEFAULT 0,
   `Pause02Skimmer` tinyint(1) DEFAULT 0,
   `Pause02MPmp1` tinyint(1) DEFAULT 0,
   `Pause02MPmp2` tinyint(1) DEFAULT 0,
   `Pause02APmp1` tinyint(1) DEFAULT 0,
   `Pause02APmp2` tinyint(1) DEFAULT 0,
-  `Feed02Duration` smallint(6) DEFAULT 0,
+  `Feed02Duration` tinyint(1) DEFAULT 0,
   `Feed02Skimmer` tinyint(1) DEFAULT 0,
   `Feed02MPmp1` tinyint(1) DEFAULT 0,
   `Feed02MPmp2` tinyint(1) DEFAULT 0,
   `Feed02APmp1` tinyint(1) DEFAULT 0,
   `Feed02APmp2` tinyint(1) DEFAULT 0,
-  `Pause03Duration` smallint(6) DEFAULT 0,
+  `Pause03Duration` tinyint(1) DEFAULT 0,
   `Pause03Skimmer` tinyint(1) DEFAULT 0,
   `Pause03MPmp1` tinyint(1) DEFAULT 0,
   `Pause03MPmp2` tinyint(1) DEFAULT 0,
   `Pause03APmp1` tinyint(1) DEFAULT 0,
   `Pause03APmp2` tinyint(1) DEFAULT 0,
-  `Feed03Duration` smallint(6) DEFAULT 0,
+  `Feed03Duration` tinyint(1) DEFAULT 0,
   `Feed03Skimmer` tinyint(1) DEFAULT 0,
   `Feed03MPmp1` tinyint(1) DEFAULT 0,
   `Feed03MPmp2` tinyint(1) DEFAULT 0,
   `Feed03APmp1` tinyint(1) DEFAULT 0,
   `Feed03APmp2` tinyint(1) DEFAULT 0,
-  `Pause04Duration` smallint(6) DEFAULT 0,
+  `Pause04Duration` tinyint(1) DEFAULT 0,
   `Pause04Skimmer` tinyint(1) DEFAULT 0,
   `Pause04MPmp1` tinyint(1) DEFAULT 0,
   `Pause04MPmp2` tinyint(1) DEFAULT 0,
   `Pause04APmp1` tinyint(1) DEFAULT 0,
   `Pause04APmp2` tinyint(1) DEFAULT 0,
-  `Feed04Duration` smallint(6) DEFAULT 0,
+  `Feed04Duration` tinyint(1) DEFAULT 0,
   `Feed04Skimmer` tinyint(1) DEFAULT 0,
   `Feed04MPmp1` tinyint(1) DEFAULT 0,
   `Feed04MPmp2` tinyint(1) DEFAULT 0,
   `Feed04APmp1` tinyint(1) DEFAULT 0,
   `Feed04APmp2` tinyint(1) DEFAULT 0,
-  `Pause05Duration` smallint(6) DEFAULT 0,
+  `Pause05Duration` tinyint(1) DEFAULT 0,
   `Pause05Skimmer` tinyint(1) DEFAULT 0,
   `Pause05MPmp1` tinyint(1) DEFAULT 0,
   `Pause05MPmp2` tinyint(1) DEFAULT 0,
   `Pause05APmp1` tinyint(1) DEFAULT 0,
   `Pause05APmp2` tinyint(1) DEFAULT 0,
-  `Feed05Duration` smallint(6) DEFAULT 0,
+  `Feed05Duration` tinyint(1) DEFAULT 0,
   `Feed05Skimmer` tinyint(1) DEFAULT 0,
   `Feed05MPmp1` tinyint(1) DEFAULT 0,
   `Feed05MPmp2` tinyint(1) DEFAULT 0,
   `Feed05APmp1` tinyint(1) DEFAULT 0,
   `Feed05APmp2` tinyint(1) DEFAULT 0,
-  `Pause06Duration` smallint(6) DEFAULT 0,
+  `Pause06Duration` tinyint(1) DEFAULT 0,
   `Pause06Skimmer` tinyint(1) DEFAULT 0,
   `Pause06MPmp1` tinyint(1) DEFAULT 0,
   `Pause06APmp1` tinyint(1) DEFAULT 0,
   `Pause06MPmp2` tinyint(1) DEFAULT 0,
   `Pause06APmp2` tinyint(1) DEFAULT 0,
-  `Feed06Duration` smallint(6) DEFAULT 0,
+  `Feed06Duration` tinyint(1) DEFAULT 0,
   `Feed06Skimmer` tinyint(1) DEFAULT 0,
   `Feed06MPmp1` tinyint(1) DEFAULT 0,
   `Feed06MPmp2` tinyint(1) DEFAULT 0,
   `Feed06APmp1` tinyint(1) DEFAULT 0,
   `Feed06APmp2` tinyint(1) DEFAULT 0,
-  `Pause07Duration` smallint(6) DEFAULT 0,
+  `Pause07Duration` tinyint(1) DEFAULT 0,
   `Pause07Skimmer` tinyint(1) DEFAULT 0,
   `Pause07MPmp1` tinyint(1) DEFAULT 0,
   `Pause07MPmp2` tinyint(1) DEFAULT 0,
   `Pause07APmp1` tinyint(1) DEFAULT 0,
   `Pause07APmp2` tinyint(1) DEFAULT 0,
-  `Feed07Duration` smallint(6) DEFAULT 0,
+  `Feed07Duration` tinyint(1) DEFAULT 0,
   `Feed07Skimmer` tinyint(1) DEFAULT 0,
   `Feed07MPmp1` tinyint(1) DEFAULT 0,
   `Feed07MPmp2` tinyint(1) DEFAULT 0,
   `Feed07APmp1` tinyint(1) DEFAULT 0,
   `Feed07APmp2` tinyint(1) DEFAULT 0,
-  `Pause08Duration` smallint(6) DEFAULT 0,
+  `Pause08Duration` tinyint(1) DEFAULT 0,
   `Pause08Skimmer` tinyint(1) DEFAULT 0,
   `Pause08MPmp1` tinyint(1) DEFAULT 0,
   `Pause08MPmp2` tinyint(1) DEFAULT 0,
   `Pause08APmp1` tinyint(1) DEFAULT 0,
   `Pause08APmp2` tinyint(1) DEFAULT 0,
-  `Feed08Duration` smallint(6) DEFAULT 0,
+  `Feed08Duration` tinyint(1) DEFAULT 0,
   `Feed08Skimmer` tinyint(1) DEFAULT 0,
   `Feed08MPmp1` tinyint(1) DEFAULT 0,
   `Feed08MPmp2` tinyint(1) DEFAULT 0,
   `Feed08APmp1` tinyint(1) DEFAULT 0,
   `Feed08APmp2` tinyint(1) DEFAULT 0,
-  `Pause09Duration` smallint(6) DEFAULT 0,
+  `Pause09Duration` tinyint(1) DEFAULT 0,
   `Pause09Skimmer` tinyint(1) DEFAULT 0,
   `Pause09MPmp1` tinyint(1) DEFAULT 0,
   `Pause09MPmp2` tinyint(1) DEFAULT 0,
   `Pause09APmp1` tinyint(1) DEFAULT 0,
   `Pause09APmp2` tinyint(1) DEFAULT 0,
-  `Feed09Duration` smallint(6) DEFAULT 0,
+  `Feed09Duration` tinyint(1) DEFAULT 0,
   `Feed09Skimmer` tinyint(1) DEFAULT 0,
   `Feed09MPmp1` tinyint(1) DEFAULT 0,
   `Feed09MPmp2` tinyint(1) DEFAULT 0,
   `Feed09APmp1` tinyint(1) DEFAULT 0,
   `Feed09APmp2` tinyint(1) DEFAULT 0,
-  `Pause10Duration` smallint(6) DEFAULT 0,
+  `Pause10Duration` tinyint(1) DEFAULT 0,
   `Pause10Skimmer` tinyint(1) DEFAULT 0,
   `Pause10MPmp1` tinyint(1) DEFAULT 0,
   `Pause10MPmp2` tinyint(1) DEFAULT 0,
   `Pause10APmp1` tinyint(1) DEFAULT 0,
   `Pause10APmp2` tinyint(1) DEFAULT 0,
-  `Feed10Duration` smallint(6) DEFAULT 0,
+  `Feed10Duration` tinyint(1) DEFAULT 0,
   `Feed10Skimmer` tinyint(1) DEFAULT 0,
   `Feed10MPmp1` tinyint(1) DEFAULT 0,
   `Feed10MPmp2` tinyint(1) DEFAULT 0,
@@ -218,7 +218,7 @@ CREATE TABLE `feedpatterns` (
   `Feed10APmp2` tinyint(1) DEFAULT 0,
   PRIMARY KEY (`ProfileID`),
   UNIQUE KEY `ProfileName` (`ProfileName`)
-) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -251,6 +251,11 @@ CREATE TABLE `heatingsetvals` (
   `heatingSwitchOnTemp` float NOT NULL COMMENT '°C'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+=======
+LOCK TABLES `feedschedule` WRITE;
+/*!40000 ALTER TABLE `feedschedule` DISABLE KEYS */;
+/*!40000 ALTER TABLE `feedschedule` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `heatingstats`
@@ -329,6 +334,11 @@ CREATE TABLE `ventilationsetvals` (
   `ventilationSwitchOnTemp` float NOT NULL COMMENT '°C'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+=======
+LOCK TABLES `users` WRITE;
+/*!40000 ALTER TABLE `users` DISABLE KEYS */;
+/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `version`
@@ -354,4 +364,3 @@ CREATE TABLE `version` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-12-31  6:48:46
