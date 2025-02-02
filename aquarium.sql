@@ -30,15 +30,6 @@ CREATE TABLE `ballingdosinglog` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `ballingdosinglog`
---
-
-LOCK TABLES `ballingdosinglog` WRITE;
-/*!40000 ALTER TABLE `ballingdosinglog` DISABLE KEYS */;
-/*!40000 ALTER TABLE `ballingdosinglog` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `ballingsetvals`
 --
 
@@ -52,15 +43,6 @@ CREATE TABLE `ballingsetvals` (
   `label` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `ballingsetvals`
---
-
-LOCK TABLES `ballingsetvals` WRITE;
-/*!40000 ALTER TABLE `ballingsetvals` DISABLE KEYS */;
-/*!40000 ALTER TABLE `ballingsetvals` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `data`
@@ -90,15 +72,6 @@ CREATE TABLE `data` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `data`
---
-
-LOCK TABLES `data` WRITE;
-/*!40000 ALTER TABLE `data` DISABLE KEYS */;
-/*!40000 ALTER TABLE `data` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `feedlog`
 --
 
@@ -112,15 +85,6 @@ CREATE TABLE `feedlog` (
   `ProfileIdx` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `feedlog`
---
-
-LOCK TABLES `feedlog` WRITE;
-/*!40000 ALTER TABLE `feedlog` DISABLE KEYS */;
-/*!40000 ALTER TABLE `feedlog` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `feedpatterns`
@@ -258,15 +222,6 @@ CREATE TABLE `feedpatterns` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `feedpatterns`
---
-
-LOCK TABLES `feedpatterns` WRITE;
-/*!40000 ALTER TABLE `feedpatterns` DISABLE KEYS */;
-/*!40000 ALTER TABLE `feedpatterns` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `feedschedule`
 --
 
@@ -285,9 +240,18 @@ CREATE TABLE `feedschedule` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `feedschedule`
+-- Table structure for table `heatingsetvals`
 --
 
+DROP TABLE IF EXISTS `heatingsetvals`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `heatingsetvals` (
+  `heatingSwitchOffTemp` float NOT NULL COMMENT '°C',
+  `heatingSwitchOnTemp` float NOT NULL COMMENT '°C'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+=======
 LOCK TABLES `feedschedule` WRITE;
 /*!40000 ALTER TABLE `feedschedule` DISABLE KEYS */;
 /*!40000 ALTER TABLE `feedschedule` ENABLE KEYS */;
@@ -314,15 +278,6 @@ CREATE TABLE `heatingstats` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `heatingstats`
---
-
-LOCK TABLES `heatingstats` WRITE;
-/*!40000 ALTER TABLE `heatingstats` DISABLE KEYS */;
-/*!40000 ALTER TABLE `heatingstats` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `refill`
 --
 
@@ -336,15 +291,6 @@ CREATE TABLE `refill` (
   `ErrorCode` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `refill`
---
-
-LOCK TABLES `refill` WRITE;
-/*!40000 ALTER TABLE `refill` DISABLE KEYS */;
-/*!40000 ALTER TABLE `refill` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `schedule`
@@ -364,15 +310,6 @@ CREATE TABLE `schedule` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `schedule`
---
-
-LOCK TABLES `schedule` WRITE;
-/*!40000 ALTER TABLE `schedule` DISABLE KEYS */;
-/*!40000 ALTER TABLE `schedule` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `users`
 --
 
@@ -386,9 +323,18 @@ CREATE TABLE `users` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `users`
+-- Table structure for table `ventilationsetvals`
 --
 
+DROP TABLE IF EXISTS `ventilationsetvals`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `ventilationsetvals` (
+  `ventilationSwitchOffTemp` float NOT NULL COMMENT '°C',
+  `ventilationSwitchOnTemp` float NOT NULL COMMENT '°C'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+=======
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
@@ -408,15 +354,6 @@ CREATE TABLE `version` (
   `hash` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `version`
---
-
-LOCK TABLES `version` WRITE;
-/*!40000 ALTER TABLE `version` DISABLE KEYS */;
-/*!40000 ALTER TABLE `version` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -427,4 +364,3 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-12-22 21:45:40
