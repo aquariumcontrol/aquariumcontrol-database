@@ -1,8 +1,8 @@
--- MariaDB dump 10.19-11.3.2-MariaDB, for osx10.19 (arm64)
+-- MySQL dump 10.19  Distrib 10.3.39-MariaDB, for debian-linux-gnueabihf (armv7l)
 --
--- Host: localhost    Database: aquarium_test_quinary
+-- Host: localhost    Database: aquarium
 -- ------------------------------------------------------
--- Server version	11.3.2-MariaDB
+-- Server version	10.3.39-MariaDB-0+deb10u2
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -218,7 +218,7 @@ CREATE TABLE `feedpatterns` (
   `Feed10APmp2` tinyint(1) DEFAULT 0,
   PRIMARY KEY (`ProfileID`),
   UNIQUE KEY `ProfileName` (`ProfileName`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -251,11 +251,6 @@ CREATE TABLE `heatingsetvals` (
   `heatingSwitchOnTemp` float NOT NULL COMMENT '°C'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-=======
-LOCK TABLES `feedschedule` WRITE;
-/*!40000 ALTER TABLE `feedschedule` DISABLE KEYS */;
-/*!40000 ALTER TABLE `feedschedule` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `heatingstats`
@@ -334,11 +329,6 @@ CREATE TABLE `ventilationsetvals` (
   `ventilationSwitchOnTemp` float NOT NULL COMMENT '°C'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-=======
-LOCK TABLES `users` WRITE;
-/*!40000 ALTER TABLE `users` DISABLE KEYS */;
-/*!40000 ALTER TABLE `users` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `version`
@@ -364,3 +354,4 @@ CREATE TABLE `version` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
+-- Dump completed on 2025-05-03 15:13:02
