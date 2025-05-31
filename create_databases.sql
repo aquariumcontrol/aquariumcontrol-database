@@ -45,3 +45,8 @@ CREATE DATABASE aquarium_test_43;
 CREATE DATABASE aquarium_test_44;
 CREATE DATABASE aquarium_test_45;
 CREATE DATABASE aquarium_test_46;
+CREATE DATABASE aquarium_test_47;
+CREATE DATABASE aquarium_test_48;
+CREATE DATABASE aquarium_test_49;
+CREATE DATABASE aquarium_test_50;
+CREATE DATABASE aquarium_test_51;

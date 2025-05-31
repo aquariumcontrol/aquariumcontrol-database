@@ -45,3 +45,8 @@ mysql aquarium_test_43 < aquarium.sql
 mysql aquarium_test_44 < aquarium.sql
 mysql aquarium_test_45 < aquarium.sql
 mysql aquarium_test_46 < aquarium.sql
+mysql aquarium_test_47 < aquarium.sql
+mysql aquarium_test_48 < aquarium.sql
+mysql aquarium_test_49 < aquarium.sql
+mysql aquarium_test_50 < aquarium.sql
+mysql aquarium_test_51 < aquarium.sql
