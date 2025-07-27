@@ -63,6 +63,7 @@ CREATE TABLE `data` (
   `RefillInProgress` tinyint(4) DEFAULT NULL,
   `TankLevelSwitchPosition` tinyint(4) DEFAULT NULL,
   `TankLevelSwitchInvalid` tinyint(4) DEFAULT NULL,
+  `TankLevelSwitchPositionStabilized` tinyint(4) DEFAULT NULL,
   `SurfaceVentilation` tinyint(4) DEFAULT NULL,
   `AmbTemp` float DEFAULT NULL,
   `AmbHum` float DEFAULT NULL,
