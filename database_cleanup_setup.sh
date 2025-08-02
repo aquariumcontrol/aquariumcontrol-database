@@ -1,0 +1,97 @@
+#!/bin/bash
+
+# ==============================================================================
+# Script to create scheduled MariaDB events for multiple tables.
+#
+# This script will:
+# 1. Use hardcoded configuration for each table's cleanup schedule.
+# 2. Connect to the MariaDB server using the `mysql` command-line client.
+# 3. Execute SQL commands to enable the event scheduler and create a
+#    unique cleanup event for each table.
+#
+# This script requires no command-line input and is configured directly
+# within the script.
+#
+# IMPORTANT: This script requires the `mysql` client to be installed.
+# Ensure the MariaDB user has the necessary EVENT privileges.
+# ==============================================================================
+
+# --- Configuration ---
+# You must set these variables to match your MariaDB server setup.
+DB_USER="aquarium"
+DB_PASS="4w4umx7AzdAwCXi7"
+DB_NAME="aquarium"
+
+# Define the tables to be cleaned and their retention periods in days.
+# The timestamp column name "Timestamp" is used for all tables.
+declare -A TABLES_TO_CLEAN
+TABLES_TO_CLEAN["ballingdosinglog"]=60
+TABLES_TO_CLEAN["data"]=30
+TABLES_TO_CLEAN["feedlog"]=90
+TABLES_TO_CLEAN["refill"]=60
+
+TIMESTAMP_COLUMN="Timestamp"
+
+# --- Script Logic ---
+
+# Check for required variables
+if [ -z "$DB_USER" ] || [ -z "$DB_PASS" ] || [ -z "$DB_NAME" ]; then
+    echo "Error: Missing MariaDB user, password, or database name."
+    echo "Please update the configuration variables at the top of the script."
+    exit 1
+fi
+
+# Build the dynamic SQL command using a here-document.
+# The `<<EOF` syntax allows for multiline strings.
+# Variables like TABLE_NAME and RETENTION_DAYS will be expanded by the shell.
+# We must use `DELIMITER $$` and `DELIMITER ;` to define the event block.
+# The `IF EXISTS` is a good practice to avoid errors if an event is re-created.
+SQL_COMMAND=$(cat <<EOF
+DELIMITER $$
+
+# Delete events if they already exist to prevent duplicate events.
+$(for TABLE_NAME in "${!TABLES_TO_CLEAN[@]}"; do
+    RETENTION_DAYS=${TABLES_TO_CLEAN[$TABLE_NAME]}
+    EVENT_NAME="cleanup_old_${TABLE_NAME}_${RETENTION_DAYS}d"
+    echo "DROP EVENT IF EXISTS \`${EVENT_NAME}\`;"
+done)
+
+$(for TABLE_NAME in "${!TABLES_TO_CLEAN[@]}"; do
+    RETENTION_DAYS=${TABLES_TO_CLEAN[$TABLE_NAME]}
+    EVENT_NAME="cleanup_old_${TABLE_NAME}_${RETENTION_DAYS}d"
+    cat <<EOM
+CREATE EVENT \`${EVENT_NAME}\`
+ON SCHEDULE EVERY 1 DAY
+STARTS CURRENT_TIMESTAMP
+ON COMPLETION PRESERVE
+DO
+BEGIN
+    DELETE FROM \`${TABLE_NAME}\`
+    WHERE \`${TIMESTAMP_COLUMN}\` < NOW() - INTERVAL ${RETENTION_DAYS} DAY;
+END$$
+EOM
+done)
+
+DELIMITER ;
+EOF
+)
+
+# Use `mysql` to execute the SQL command.
+echo "Attempting to create MariaDB events in database '${DB_NAME}'..."
+echo "--------------------------------------------------------"
+
+# The `<<<` is a "here string" that passes the SQL_COMMAND as standard input.
+# The `mysql` command is piped into `mysql` for execution.
+if echo "${SQL_COMMAND}" | mysql -u"${DB_USER}" -p"${DB_PASS}" "${DB_NAME}"; then
+    echo "--------------------------------------------------------"
+    echo "Success: MariaDB events have been created."
+    echo "To verify, connect to your MariaDB server and run: SHOW EVENTS;"
+else
+    echo "--------------------------------------------------------"
+    echo "Error: Failed to create MariaDB events. Check the following:"
+    echo " - MariaDB user credentials and permissions (user needs the EVENT privilege)."
+    echo " - The database, table, and column names are correct."
+    echo " - MariaDB server is running and accessible."
+fi
+
+exit 0
