@@ -1,8 +1,9 @@
--- MySQL dump 10.19  Distrib 10.3.39-MariaDB, for debian-linux-gnueabihf (armv7l)
+/*M!999999\- enable the sandbox mode */ 
+-- MariaDB dump 10.19  Distrib 10.5.29-MariaDB, for debian-linux-gnu (x86_64)
 --
 -- Host: localhost    Database: aquarium
 -- ------------------------------------------------------
--- Server version	10.3.39-MariaDB-0+deb10u2
+-- Server version	10.5.29-MariaDB-0+deb11u1-log
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -21,7 +22,7 @@
 
 DROP TABLE IF EXISTS `ballingdosinglog`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ballingdosinglog` (
   `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `pumpid` int(11) NOT NULL,
@@ -35,7 +36,7 @@ CREATE TABLE `ballingdosinglog` (
 
 DROP TABLE IF EXISTS `ballingsetvals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ballingsetvals` (
   `pumpid` int(11) NOT NULL,
   `dosingspeed` float NOT NULL COMMENT 'ml/sec',
@@ -50,7 +51,7 @@ CREATE TABLE `ballingsetvals` (
 
 DROP TABLE IF EXISTS `data`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `data` (
   `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `Temperature` float DEFAULT NULL,
@@ -78,11 +79,10 @@ CREATE TABLE `data` (
 
 DROP TABLE IF EXISTS `feedlog`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `feedlog` (
   `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `FeederOnTime` float NOT NULL,
-  `ProfileName` varchar(256) NOT NULL,
   `ProfileIdx` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -93,7 +93,7 @@ CREATE TABLE `feedlog` (
 
 DROP TABLE IF EXISTS `feedpatterns`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `feedpatterns` (
   `ProfileID` int(11) NOT NULL AUTO_INCREMENT,
   `ProfileName` varchar(20) NOT NULL,
@@ -219,7 +219,7 @@ CREATE TABLE `feedpatterns` (
   `Feed10APmp2` tinyint(1) DEFAULT 0,
   PRIMARY KEY (`ProfileID`),
   UNIQUE KEY `ProfileName` (`ProfileName`)
-) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=56 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -228,11 +228,10 @@ CREATE TABLE `feedpatterns` (
 
 DROP TABLE IF EXISTS `feedschedule`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `feedschedule` (
   `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `ProfileId` int(11) DEFAULT NULL,
-  `ProfileName` varchar(255) NOT NULL,
+  `ProfileId` int(11) NOT NULL,
   `IsWeekly` tinyint(1) NOT NULL,
   `IsDaily` tinyint(1) NOT NULL,
   PRIMARY KEY (`Timestamp`),
@@ -246,7 +245,7 @@ CREATE TABLE `feedschedule` (
 
 DROP TABLE IF EXISTS `heatingsetvals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `heatingsetvals` (
   `heatingSwitchOffTemp` float NOT NULL COMMENT '°C',
   `heatingSwitchOnTemp` float NOT NULL COMMENT '°C'
@@ -259,7 +258,7 @@ CREATE TABLE `heatingsetvals` (
 
 DROP TABLE IF EXISTS `heatingstats`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `heatingstats` (
   `Date` date NOT NULL,
   `Energy` float NOT NULL,
@@ -279,7 +278,7 @@ CREATE TABLE `heatingstats` (
 
 DROP TABLE IF EXISTS `refill`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `refill` (
   `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `Duration` float DEFAULT NULL,
@@ -294,7 +293,7 @@ CREATE TABLE `refill` (
 
 DROP TABLE IF EXISTS `schedule`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `schedule` (
   `scheduleType` varchar(42) NOT NULL,
   `startTime` time NOT NULL,
@@ -311,7 +310,7 @@ CREATE TABLE `schedule` (
 
 DROP TABLE IF EXISTS `users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `users` (
   `username` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL
@@ -324,7 +323,7 @@ CREATE TABLE `users` (
 
 DROP TABLE IF EXISTS `ventilationsetvals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ventilationsetvals` (
   `ventilationSwitchOffTemp` float NOT NULL COMMENT '°C',
   `ventilationSwitchOnTemp` float NOT NULL COMMENT '°C'
@@ -337,7 +336,7 @@ CREATE TABLE `ventilationsetvals` (
 
 DROP TABLE IF EXISTS `version`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `version` (
   `major` int(11) DEFAULT NULL,
   `minor` int(11) DEFAULT NULL,
@@ -355,4 +354,4 @@ CREATE TABLE `version` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-05-03 15:13:02
+-- Dump completed on 2025-11-02 12:11:45
