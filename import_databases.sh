@@ -50,3 +50,17 @@ mysql aquarium_test_48 < aquarium.sql
 mysql aquarium_test_49 < aquarium.sql
 mysql aquarium_test_50 < aquarium.sql
 mysql aquarium_test_51 < aquarium.sql
+mysql aquarium_test_52 < aquarium.sql
+mysql aquarium_test_53 < aquarium.sql
+mysql aquarium_test_54 < aquarium.sql
+mysql aquarium_test_55 < aquarium.sql
+mysql aquarium_test_56 < aquarium.sql
+mysql aquarium_test_57 < aquarium.sql
+mysql aquarium_test_58 < aquarium.sql
+mysql aquarium_test_59 < aquarium.sql
+mysql aquarium_test_60 < aquarium.sql
+mysql aquarium_test_61 < aquarium.sql
+mysql aquarium_test_62 < aquarium.sql
+mysql aquarium_test_63 < aquarium.sql
+mysql aquarium_test_64 < aquarium.sql
+mysql aquarium_test_65 < aquarium.sql
