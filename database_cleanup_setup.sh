@@ -25,12 +25,12 @@ DB_NAME="aquarium"
 # Define the tables to be cleaned and their retention periods in days.
 # The timestamp column name "Timestamp" is used for all tables.
 declare -A TABLES_TO_CLEAN
-TABLES_TO_CLEAN["ballingdosinglog"]=60
+TABLES_TO_CLEAN["balling_log"]=60
 TABLES_TO_CLEAN["data"]=30
-TABLES_TO_CLEAN["feedlog"]=90
-TABLES_TO_CLEAN["refill"]=60
-
-TIMESTAMP_COLUMN="Timestamp"
+TABLES_TO_CLEAN["feed_log"]=90
+TABLES_TO_CLEAN["refill_log"]=60
+TABLES_TO_CLEAN["heating_stats"]=1000
+TIMESTAMP_COLUMN="timestamp"
 
 # --- Script Logic ---
 
