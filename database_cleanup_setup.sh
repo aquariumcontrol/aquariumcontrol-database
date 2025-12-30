@@ -22,9 +22,13 @@ DB_USER="aquarium"
 DB_PASS="4w4umx7AzdAwCXi7"
 DB_NAME="aquarium"
 
+# Default column name to use for time-based cleanup if not specified otherwise.
+# (Matches 'timestamp' in balling_log, data, feed_log, refill_log)
+DEFAULT_TIMESTAMP_COLUMN="timestamp"
+
 # Define the tables to be cleaned and their retention periods in days.
-# The timestamp column name "Timestamp" is used for all tables.
 declare -A TABLES_TO_CLEAN
+
 TABLES_TO_CLEAN["balling_log"]=60
 TABLES_TO_CLEAN["data"]=30
 TABLES_TO_CLEAN["feed_log"]=90
@@ -32,7 +36,8 @@ TABLES_TO_CLEAN["refill_log"]=60
 TABLES_TO_CLEAN["heating_stats"]=1000
 TIMESTAMP_COLUMN="timestamp"
 
-# --- Script Logic ---
+declare -A TABLE_COLUMNS
+TABLE_COLUMNS["heating_stats"]="date"
 
 # Check for required variables
 if [ -z "$DB_USER" ] || [ -z "$DB_PASS" ] || [ -z "$DB_NAME" ]; then
@@ -49,16 +54,28 @@ fi
 SQL_COMMAND=$(cat <<EOF
 DELIMITER $$
 
-# Delete events if they already exist to prevent duplicate events.
+-- Enable the event scheduler to ensure events actually run
+SET GLOBAL event_scheduler = ON$$
+
+# Loop to drop existing events first
 $(for TABLE_NAME in "${!TABLES_TO_CLEAN[@]}"; do
     RETENTION_DAYS=${TABLES_TO_CLEAN[$TABLE_NAME]}
     EVENT_NAME="cleanup_old_${TABLE_NAME}_${RETENTION_DAYS}d"
     echo "DROP EVENT IF EXISTS \`${EVENT_NAME}\`;"
 done)
 
+# Loop to create new events
 $(for TABLE_NAME in "${!TABLES_TO_CLEAN[@]}"; do
     RETENTION_DAYS=${TABLES_TO_CLEAN[$TABLE_NAME]}
     EVENT_NAME="cleanup_old_${TABLE_NAME}_${RETENTION_DAYS}d"
+    
+    # Determine the correct column name for this table
+    if [ -n "${TABLE_COLUMNS[$TABLE_NAME]}" ]; then
+        TARGET_COLUMN="${TABLE_COLUMNS[$TABLE_NAME]}"
+    else
+        TARGET_COLUMN="$DEFAULT_TIMESTAMP_COLUMN"
+    fi
+
     cat <<EOM
 CREATE EVENT \`${EVENT_NAME}\`
 ON SCHEDULE EVERY 1 DAY
@@ -67,7 +84,7 @@ ON COMPLETION PRESERVE
 DO
 BEGIN
     DELETE FROM \`${TABLE_NAME}\`
-    WHERE \`${TIMESTAMP_COLUMN}\` < NOW() - INTERVAL ${RETENTION_DAYS} DAY;
+    WHERE \`${TARGET_COLUMN}\` < NOW() - INTERVAL ${RETENTION_DAYS} DAY;
 END$$
 EOM
 done)
