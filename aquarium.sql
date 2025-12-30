@@ -1,9 +1,9 @@
-/*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19  Distrib 10.5.29-MariaDB, for debian-linux-gnu (x86_64)
+/*M!999999- enable the sandbox mode */ 
+-- MariaDB dump 10.19-11.7.2-MariaDB, for osx10.20 (arm64)
 --
 -- Host: localhost    Database: aquarium
 -- ------------------------------------------------------
--- Server version	10.5.29-MariaDB-0+deb11u1-log
+-- Server version	11.7.2-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -14,33 +14,33 @@
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
 
 --
--- Table structure for table `ballingdosinglog`
+-- Table structure for table `balling_log`
 --
 
-DROP TABLE IF EXISTS `ballingdosinglog`;
+DROP TABLE IF EXISTS `balling_log`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `ballingdosinglog` (
-  `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `pumpid` int(11) NOT NULL,
-  `dosingvolume` float NOT NULL
+CREATE TABLE `balling_log` (
+  `timestamp` timestamp NOT NULL DEFAULT '1999-12-31 23:00:00' ON UPDATE current_timestamp(),
+  `pump_id` int(11) NOT NULL,
+  `dosing_volume` float NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `ballingsetvals`
+-- Table structure for table `balling_set_vals`
 --
 
-DROP TABLE IF EXISTS `ballingsetvals`;
+DROP TABLE IF EXISTS `balling_set_vals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `ballingsetvals` (
-  `pumpid` int(11) NOT NULL,
-  `dosingspeed` float NOT NULL COMMENT 'ml/sec',
-  `dosingvolume` float NOT NULL COMMENT 'ml',
+CREATE TABLE `balling_set_vals` (
+  `pump_id` int(11) NOT NULL,
+  `dosing_speed` float NOT NULL COMMENT 'ml/sec',
+  `dosing_volume` float NOT NULL COMMENT 'ml',
   `label` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -53,237 +53,236 @@ DROP TABLE IF EXISTS `data`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `data` (
-  `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `Temperature` float DEFAULT NULL,
-  `TemperatureFiltered` float DEFAULT NULL,
-  `pH` float DEFAULT NULL,
-  `pHFiltered` float DEFAULT NULL,
-  `Conductivity` float DEFAULT NULL,
-  `ConductivityFiltered` float DEFAULT NULL,
-  `ConductivityCompensated` float DEFAULT NULL,
-  `RefillInProgress` tinyint(4) DEFAULT NULL,
-  `TankLevelSwitchPosition` tinyint(4) DEFAULT NULL,
-  `TankLevelSwitchInvalid` tinyint(4) DEFAULT NULL,
-  `TankLevelSwitchPositionStabilized` tinyint(4) DEFAULT NULL,
-  `SurfaceVentilation` tinyint(4) DEFAULT NULL,
-  `AmbTemp` float DEFAULT NULL,
-  `AmbHum` float DEFAULT NULL,
-  `Heater` tinyint(4) DEFAULT NULL,
-  PRIMARY KEY (`Timestamp`)
+  `timestamp` timestamp NOT NULL DEFAULT '1999-12-31 23:00:00' ON UPDATE current_timestamp(),
+  `water_temperature` float DEFAULT NULL,
+  `water_temperature_filtered` float DEFAULT NULL,
+  `ph_value` float DEFAULT NULL,
+  `ph_value_filtered` float DEFAULT NULL,
+  `conductivity` float DEFAULT NULL,
+  `conductivity_filtered` float DEFAULT NULL,
+  `refill_in_progress` tinyint(4) DEFAULT NULL,
+  `tank_level_switch_position` tinyint(4) DEFAULT NULL,
+  `tank_level_switch_invalid` tinyint(4) DEFAULT NULL,
+  `tank_level_switch_position_stabilized` tinyint(4) DEFAULT NULL,
+  `surface_ventilation_status` tinyint(4) DEFAULT NULL,
+  `ambient_temperature` float DEFAULT NULL,
+  `ambient_humidity` float DEFAULT NULL,
+  `heater_status` tinyint(4) DEFAULT NULL,
+  PRIMARY KEY (`timestamp`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `feedlog`
+-- Table structure for table `feed_log`
 --
 
-DROP TABLE IF EXISTS `feedlog`;
+DROP TABLE IF EXISTS `feed_log`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `feedlog` (
-  `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `FeederOnTime` float NOT NULL,
-  `ProfileIdx` int(11) NOT NULL
+CREATE TABLE `feed_log` (
+  `timestamp` timestamp NOT NULL DEFAULT '1999-12-31 23:00:00' ON UPDATE current_timestamp(),
+  `feeder_on_time` float NOT NULL,
+  `profile_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `feedpatterns`
+-- Table structure for table `feed_profiles`
 --
 
-DROP TABLE IF EXISTS `feedpatterns`;
+DROP TABLE IF EXISTS `feed_profiles`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `feedpatterns` (
-  `ProfileID` int(11) NOT NULL AUTO_INCREMENT,
-  `ProfileName` varchar(20) NOT NULL,
-  `Pause01Duration` smallint(6) DEFAULT 0,
-  `Pause01Skimmer` tinyint(1) DEFAULT 0,
-  `Pause01MPmp1` tinyint(1) DEFAULT 0,
-  `Pause01MPmp2` tinyint(1) DEFAULT 0,
-  `Pause01APmp1` tinyint(1) DEFAULT 0,
-  `Pause01APmp2` tinyint(1) DEFAULT 0,
-  `Feed01Duration` smallint(6) DEFAULT 0,
-  `Feed01Skimmer` tinyint(1) DEFAULT 0,
-  `Feed01MPmp1` tinyint(1) DEFAULT 0,
-  `Feed01MPmp2` tinyint(1) DEFAULT 0,
-  `Feed01APmp1` tinyint(1) DEFAULT 0,
-  `Feed01APmp2` tinyint(1) DEFAULT 0,
-  `Pause02Duration` smallint(6) DEFAULT 0,
-  `Pause02Skimmer` tinyint(1) DEFAULT 0,
-  `Pause02MPmp1` tinyint(1) DEFAULT 0,
-  `Pause02MPmp2` tinyint(1) DEFAULT 0,
-  `Pause02APmp1` tinyint(1) DEFAULT 0,
-  `Pause02APmp2` tinyint(1) DEFAULT 0,
-  `Feed02Duration` smallint(6) DEFAULT 0,
-  `Feed02Skimmer` tinyint(1) DEFAULT 0,
-  `Feed02MPmp1` tinyint(1) DEFAULT 0,
-  `Feed02MPmp2` tinyint(1) DEFAULT 0,
-  `Feed02APmp1` tinyint(1) DEFAULT 0,
-  `Feed02APmp2` tinyint(1) DEFAULT 0,
-  `Pause03Duration` smallint(6) DEFAULT 0,
-  `Pause03Skimmer` tinyint(1) DEFAULT 0,
-  `Pause03MPmp1` tinyint(1) DEFAULT 0,
-  `Pause03MPmp2` tinyint(1) DEFAULT 0,
-  `Pause03APmp1` tinyint(1) DEFAULT 0,
-  `Pause03APmp2` tinyint(1) DEFAULT 0,
-  `Feed03Duration` smallint(6) DEFAULT 0,
-  `Feed03Skimmer` tinyint(1) DEFAULT 0,
-  `Feed03MPmp1` tinyint(1) DEFAULT 0,
-  `Feed03MPmp2` tinyint(1) DEFAULT 0,
-  `Feed03APmp1` tinyint(1) DEFAULT 0,
-  `Feed03APmp2` tinyint(1) DEFAULT 0,
-  `Pause04Duration` smallint(6) DEFAULT 0,
-  `Pause04Skimmer` tinyint(1) DEFAULT 0,
-  `Pause04MPmp1` tinyint(1) DEFAULT 0,
-  `Pause04MPmp2` tinyint(1) DEFAULT 0,
-  `Pause04APmp1` tinyint(1) DEFAULT 0,
-  `Pause04APmp2` tinyint(1) DEFAULT 0,
-  `Feed04Duration` smallint(6) DEFAULT 0,
-  `Feed04Skimmer` tinyint(1) DEFAULT 0,
-  `Feed04MPmp1` tinyint(1) DEFAULT 0,
-  `Feed04MPmp2` tinyint(1) DEFAULT 0,
-  `Feed04APmp1` tinyint(1) DEFAULT 0,
-  `Feed04APmp2` tinyint(1) DEFAULT 0,
-  `Pause05Duration` smallint(6) DEFAULT 0,
-  `Pause05Skimmer` tinyint(1) DEFAULT 0,
-  `Pause05MPmp1` tinyint(1) DEFAULT 0,
-  `Pause05MPmp2` tinyint(1) DEFAULT 0,
-  `Pause05APmp1` tinyint(1) DEFAULT 0,
-  `Pause05APmp2` tinyint(1) DEFAULT 0,
-  `Feed05Duration` smallint(6) DEFAULT 0,
-  `Feed05Skimmer` tinyint(1) DEFAULT 0,
-  `Feed05MPmp1` tinyint(1) DEFAULT 0,
-  `Feed05MPmp2` tinyint(1) DEFAULT 0,
-  `Feed05APmp1` tinyint(1) DEFAULT 0,
-  `Feed05APmp2` tinyint(1) DEFAULT 0,
-  `Pause06Duration` smallint(6) DEFAULT 0,
-  `Pause06Skimmer` tinyint(1) DEFAULT 0,
-  `Pause06MPmp1` tinyint(1) DEFAULT 0,
-  `Pause06APmp1` tinyint(1) DEFAULT 0,
-  `Pause06MPmp2` tinyint(1) DEFAULT 0,
-  `Pause06APmp2` tinyint(1) DEFAULT 0,
-  `Feed06Duration` smallint(6) DEFAULT 0,
-  `Feed06Skimmer` tinyint(1) DEFAULT 0,
-  `Feed06MPmp1` tinyint(1) DEFAULT 0,
-  `Feed06MPmp2` tinyint(1) DEFAULT 0,
-  `Feed06APmp1` tinyint(1) DEFAULT 0,
-  `Feed06APmp2` tinyint(1) DEFAULT 0,
-  `Pause07Duration` smallint(6) DEFAULT 0,
-  `Pause07Skimmer` tinyint(1) DEFAULT 0,
-  `Pause07MPmp1` tinyint(1) DEFAULT 0,
-  `Pause07MPmp2` tinyint(1) DEFAULT 0,
-  `Pause07APmp1` tinyint(1) DEFAULT 0,
-  `Pause07APmp2` tinyint(1) DEFAULT 0,
-  `Feed07Duration` smallint(6) DEFAULT 0,
-  `Feed07Skimmer` tinyint(1) DEFAULT 0,
-  `Feed07MPmp1` tinyint(1) DEFAULT 0,
-  `Feed07MPmp2` tinyint(1) DEFAULT 0,
-  `Feed07APmp1` tinyint(1) DEFAULT 0,
-  `Feed07APmp2` tinyint(1) DEFAULT 0,
-  `Pause08Duration` smallint(6) DEFAULT 0,
-  `Pause08Skimmer` tinyint(1) DEFAULT 0,
-  `Pause08MPmp1` tinyint(1) DEFAULT 0,
-  `Pause08MPmp2` tinyint(1) DEFAULT 0,
-  `Pause08APmp1` tinyint(1) DEFAULT 0,
-  `Pause08APmp2` tinyint(1) DEFAULT 0,
-  `Feed08Duration` smallint(6) DEFAULT 0,
-  `Feed08Skimmer` tinyint(1) DEFAULT 0,
-  `Feed08MPmp1` tinyint(1) DEFAULT 0,
-  `Feed08MPmp2` tinyint(1) DEFAULT 0,
-  `Feed08APmp1` tinyint(1) DEFAULT 0,
-  `Feed08APmp2` tinyint(1) DEFAULT 0,
-  `Pause09Duration` smallint(6) DEFAULT 0,
-  `Pause09Skimmer` tinyint(1) DEFAULT 0,
-  `Pause09MPmp1` tinyint(1) DEFAULT 0,
-  `Pause09MPmp2` tinyint(1) DEFAULT 0,
-  `Pause09APmp1` tinyint(1) DEFAULT 0,
-  `Pause09APmp2` tinyint(1) DEFAULT 0,
-  `Feed09Duration` smallint(6) DEFAULT 0,
-  `Feed09Skimmer` tinyint(1) DEFAULT 0,
-  `Feed09MPmp1` tinyint(1) DEFAULT 0,
-  `Feed09MPmp2` tinyint(1) DEFAULT 0,
-  `Feed09APmp1` tinyint(1) DEFAULT 0,
-  `Feed09APmp2` tinyint(1) DEFAULT 0,
-  `Pause10Duration` smallint(6) DEFAULT 0,
-  `Pause10Skimmer` tinyint(1) DEFAULT 0,
-  `Pause10MPmp1` tinyint(1) DEFAULT 0,
-  `Pause10MPmp2` tinyint(1) DEFAULT 0,
-  `Pause10APmp1` tinyint(1) DEFAULT 0,
-  `Pause10APmp2` tinyint(1) DEFAULT 0,
-  `Feed10Duration` smallint(6) DEFAULT 0,
-  `Feed10Skimmer` tinyint(1) DEFAULT 0,
-  `Feed10MPmp1` tinyint(1) DEFAULT 0,
-  `Feed10MPmp2` tinyint(1) DEFAULT 0,
-  `Feed10APmp1` tinyint(1) DEFAULT 0,
-  `Feed10APmp2` tinyint(1) DEFAULT 0,
-  PRIMARY KEY (`ProfileID`),
-  UNIQUE KEY `ProfileName` (`ProfileName`)
-) ENGINE=InnoDB AUTO_INCREMENT=56 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `feed_profiles` (
+  `profile_id` int(11) NOT NULL AUTO_INCREMENT,
+  `profile_name` varchar(20) DEFAULT NULL,
+  `pause_01_duration` int(1) DEFAULT 0,
+  `pause_01_skimmer` tinyint(1) DEFAULT 0,
+  `pause_01_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_01_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_01_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_01_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_01_duration` int(1) DEFAULT 0,
+  `feed_01_skimmer` tinyint(1) DEFAULT 0,
+  `feed_01_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_01_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_01_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_01_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_02_duration` int(2) DEFAULT 0,
+  `pause_02_skimmer` tinyint(1) DEFAULT 0,
+  `pause_02_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_02_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_02_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_02_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_02_duration` int(2) DEFAULT 0,
+  `feed_02_skimmer` tinyint(1) DEFAULT 0,
+  `feed_02_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_02_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_02_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_02_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_03_duration` int(3) DEFAULT 0,
+  `pause_03_skimmer` tinyint(1) DEFAULT 0,
+  `pause_03_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_03_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_03_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_03_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_03_duration` int(3) DEFAULT 0,
+  `feed_03_skimmer` tinyint(1) DEFAULT 0,
+  `feed_03_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_03_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_03_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_03_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_04_duration` int(4) DEFAULT 0,
+  `pause_04_skimmer` tinyint(1) DEFAULT 0,
+  `pause_04_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_04_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_04_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_04_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_04_duration` int(4) DEFAULT 0,
+  `feed_04_skimmer` tinyint(1) DEFAULT 0,
+  `feed_04_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_04_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_04_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_04_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_05_duration` int(5) DEFAULT 0,
+  `pause_05_skimmer` tinyint(1) DEFAULT 0,
+  `pause_05_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_05_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_05_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_05_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_05_duration` int(5) DEFAULT 0,
+  `feed_05_skimmer` tinyint(1) DEFAULT 0,
+  `feed_05_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_05_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_05_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_05_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_06_duration` int(6) DEFAULT 0,
+  `pause_06_skimmer` tinyint(1) DEFAULT 0,
+  `pause_06_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_06_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_06_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_06_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_06_duration` int(6) DEFAULT 0,
+  `feed_06_skimmer` tinyint(1) DEFAULT 0,
+  `feed_06_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_06_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_06_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_06_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_07_duration` int(7) DEFAULT 0,
+  `pause_07_skimmer` tinyint(1) DEFAULT 0,
+  `pause_07_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_07_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_07_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_07_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_07_duration` int(7) DEFAULT 0,
+  `feed_07_skimmer` tinyint(1) DEFAULT 0,
+  `feed_07_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_07_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_07_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_07_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_08_duration` int(8) DEFAULT 0,
+  `pause_08_skimmer` tinyint(1) DEFAULT 0,
+  `pause_08_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_08_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_08_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_08_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_08_duration` int(8) DEFAULT 0,
+  `feed_08_skimmer` tinyint(1) DEFAULT 0,
+  `feed_08_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_08_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_08_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_08_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_09_duration` int(9) DEFAULT 0,
+  `pause_09_skimmer` tinyint(1) DEFAULT 0,
+  `pause_09_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_09_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_09_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_09_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_09_duration` int(9) DEFAULT 0,
+  `feed_09_skimmer` tinyint(1) DEFAULT 0,
+  `feed_09_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_09_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_09_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_09_aux_pump2` tinyint(1) DEFAULT 0,
+  `pause_10_duration` int(10) DEFAULT 0,
+  `pause_10_skimmer` tinyint(1) DEFAULT 0,
+  `pause_10_main_pump1` tinyint(1) DEFAULT 0,
+  `pause_10_main_pump2` tinyint(1) DEFAULT 0,
+  `pause_10_aux_pump1` tinyint(1) DEFAULT 0,
+  `pause_10_aux_pump2` tinyint(1) DEFAULT 0,
+  `feed_10_duration` int(11) DEFAULT 0,
+  `feed_10_skimmer` tinyint(1) DEFAULT 0,
+  `feed_10_main_pump1` tinyint(1) DEFAULT 0,
+  `feed_10_main_pump2` tinyint(1) DEFAULT 0,
+  `feed_10_aux_pump1` tinyint(1) DEFAULT 0,
+  `feed_10_aux_pump2` tinyint(1) DEFAULT 0,
+  PRIMARY KEY (`profile_id`),
+  UNIQUE KEY `ProfileName` (`profile_name`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `feedschedule`
+-- Table structure for table `feed_schedule`
 --
 
-DROP TABLE IF EXISTS `feedschedule`;
+DROP TABLE IF EXISTS `feed_schedule`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `feedschedule` (
-  `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `ProfileId` int(11) NOT NULL,
-  `IsWeekly` tinyint(1) NOT NULL,
-  `IsDaily` tinyint(1) NOT NULL,
-  PRIMARY KEY (`Timestamp`),
-  UNIQUE KEY `Timestamp` (`Timestamp`)
+CREATE TABLE `feed_schedule` (
+  `timestamp` timestamp NOT NULL DEFAULT '2019-12-31 23:00:00' ON UPDATE current_timestamp(),
+  `profile_id` int(11) DEFAULT NULL,
+  `is_weekly` tinyint(1) NOT NULL,
+  `is_daily` tinyint(1) NOT NULL,
+  PRIMARY KEY (`timestamp`),
+  UNIQUE KEY `Timestamp` (`timestamp`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `heatingsetvals`
+-- Table structure for table `heating_set_vals`
 --
 
-DROP TABLE IF EXISTS `heatingsetvals`;
+DROP TABLE IF EXISTS `heating_set_vals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `heatingsetvals` (
-  `heatingSwitchOffTemp` float NOT NULL COMMENT '°C',
-  `heatingSwitchOnTemp` float NOT NULL COMMENT '°C'
+CREATE TABLE `heating_set_vals` (
+  `heating_switch_off_temp` float NOT NULL COMMENT '°C',
+  `heating_switch_on_temp` float NOT NULL COMMENT '°C'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `heatingstats`
+-- Table structure for table `heating_stats`
 --
 
-DROP TABLE IF EXISTS `heatingstats`;
+DROP TABLE IF EXISTS `heating_stats`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `heatingstats` (
-  `Date` date NOT NULL,
-  `Energy` float NOT NULL,
-  `AmbientTempAverage` float NOT NULL,
-  `AmbientTempCounter` int(11) NOT NULL,
-  `WaterTempAverage` float NOT NULL,
-  `WaterTempCounter` int(11) NOT NULL,
-  `HeatingControlRuntime` int(11) NOT NULL,
-  PRIMARY KEY (`Date`),
-  UNIQUE KEY `Date` (`Date`)
+CREATE TABLE `heating_stats` (
+  `date` date NOT NULL,
+  `energy` float NOT NULL,
+  `ambient_temp_average` float NOT NULL,
+  `ambient_temp_counter` int(11) NOT NULL,
+  `water_temp_average` float NOT NULL,
+  `water_temp_counter` int(11) NOT NULL,
+  `heating_control_runtime` int(11) NOT NULL,
+  PRIMARY KEY (`date`),
+  UNIQUE KEY `Date` (`date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `refill`
+-- Table structure for table `refill_log`
 --
 
-DROP TABLE IF EXISTS `refill`;
+DROP TABLE IF EXISTS `refill_log`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `refill` (
-  `Timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `Duration` float DEFAULT NULL,
-  `Volume` float NOT NULL,
-  `ErrorCode` int(11) NOT NULL
+CREATE TABLE `refill_log` (
+  `timestamp` timestamp NOT NULL DEFAULT '1999-12-31 23:00:00' ON UPDATE current_timestamp(),
+  `duration` float DEFAULT NULL,
+  `volume` float NOT NULL,
+  `error_code` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -295,12 +294,12 @@ DROP TABLE IF EXISTS `schedule`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `schedule` (
-  `scheduleType` varchar(42) NOT NULL,
-  `startTime` time NOT NULL,
-  `stopTime` time NOT NULL,
-  `isActive` tinyint(1) NOT NULL,
-  PRIMARY KEY (`scheduleType`),
-  UNIQUE KEY `scheduleType` (`scheduleType`)
+  `schedule_type` varchar(42) NOT NULL,
+  `start_time` time NOT NULL,
+  `stop_time` time NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  PRIMARY KEY (`schedule_type`),
+  UNIQUE KEY `scheduleType` (`schedule_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -312,21 +311,21 @@ DROP TABLE IF EXISTS `users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `users` (
-  `username` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `ventilationsetvals`
+-- Table structure for table `ventilation_set_vals`
 --
 
-DROP TABLE IF EXISTS `ventilationsetvals`;
+DROP TABLE IF EXISTS `ventilation_set_vals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `ventilationsetvals` (
-  `ventilationSwitchOffTemp` float NOT NULL COMMENT '°C',
-  `ventilationSwitchOnTemp` float NOT NULL COMMENT '°C'
+CREATE TABLE `ventilation_set_vals` (
+  `ventilation_switch_off_temp` float NOT NULL COMMENT '°C',
+  `ventilation_switch_on_temp` float NOT NULL COMMENT '°C'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -352,6 +351,6 @@ CREATE TABLE `version` (
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2025-11-02 12:11:45
+-- Dump completed on 2025-12-08 13:46:50
