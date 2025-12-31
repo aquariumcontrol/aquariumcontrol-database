@@ -25,10 +25,21 @@ exec_sql() {
     local query="$1"
     local suppress="$2"
     
+    # Build the command array starting with the base command
+    local cmd=(mysql -h"$DB_HOST" -u"$DB_USER")
+
+    # Only add the password flag if DB_PASS is not empty
+    if [ -n "$DB_PASS" ]; then
+        cmd+=("-p$DB_PASS")
+    fi
+
+    # Add database name, non-interactive flag, and execute flag
+    cmd+=("-D$DB_NAME" "-N" "-e" "$query")
+
     if [ "$suppress" == "true" ]; then
-        mysql -h"$DB_HOST" -u"$DB_USER" -p"$DB_PASS" -D"$DB_NAME" -N -e "$query" 2>/dev/null
+        "${cmd[@]}" 2>/dev/null
     else
-        mysql -h"$DB_HOST" -u"$DB_USER" -p"$DB_PASS" -D"$DB_NAME" -N -e "$query"
+        "${cmd[@]}"
     fi
 }
 
@@ -245,6 +256,39 @@ if ask_yes_no "Do you wish to configure Ventilation Set Values?"; then
             echo -e "${YELLOW}Error: Switch OFF temp ($VENT_OFF) must be LOWER than Switch ON temp ($VENT_ON). Please try again.${NC}"
         fi
     done
+fi
+
+# ==============================================================================
+# 6. Actuator Schedule Setup (Table: schedule)
+# ==============================================================================
+
+echo -e "\n${GREEN}--- Actuator Schedule Setup ---${NC}"
+if ask_yes_no "Do you wish to setup the default actuator schedule?"; then
+
+    EXISTING_ROWS=$(exec_sql "SELECT COUNT(*) FROM schedule;")
+
+    if [ "$EXISTING_ROWS" -gt 0 ]; then
+        if ask_yes_no "Existing schedule data found. Erase it?"; then
+            exec_sql "DELETE FROM schedule;"
+            echo "Existing schedule cleared."
+        fi
+    fi
+
+    # Insert Default Schedule values:
+    # balling:      0:00 - 23:59, inactive
+    # refill:       0:00 - 23:59, inactive
+    # ventilation:  0:00 - 23:59, inactive
+    # heating:      0:00 - 23:59, inactive
+
+    echo "Inserting default schedules..."
+    
+    # We use INSERT IGNORE to prevent errors if data wasn't erased and duplicates exist.
+    exec_sql "INSERT IGNORE INTO schedule (schedule_type, start_time, stop_time, is_active) VALUES ('balling', '00:00:00', '23:59:00', 0);"
+    exec_sql "INSERT IGNORE INTO schedule (schedule_type, start_time, stop_time, is_active) VALUES ('refill', '00:00:00', '23:59:00', 0);"
+    exec_sql "INSERT IGNORE INTO schedule (schedule_type, start_time, stop_time, is_active) VALUES ('ventilation', '00:00:00', '23:59:00', 0);"
+    exec_sql "INSERT IGNORE INTO schedule (schedule_type, start_time, stop_time, is_active) VALUES ('heating', '00:00:00', '23:59:00', 0);"
+
+    echo "Default schedule configured."
 fi
 
 echo -e "\n${GREEN}Database setup complete.${NC}"
