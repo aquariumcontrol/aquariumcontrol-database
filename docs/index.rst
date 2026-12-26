@@ -15,3 +15,4 @@ aggregated and built centrally by ``aquariumcontrol-doc`` (Option B).
 
    components
    requirements/index
+   verification
