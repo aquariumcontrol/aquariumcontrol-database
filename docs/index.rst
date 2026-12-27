@@ -1,6 +1,6 @@
-=============================
-aquariumcontrol-database Docs
-=============================
+========
+Database
+========
 
 Component-level documentation and software requirements (``sw_req``) for the
 MariaDB relational database schema and automated retention events in

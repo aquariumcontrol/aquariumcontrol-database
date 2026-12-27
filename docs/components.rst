@@ -1,6 +1,6 @@
-===================================
-aquariumcontrol-database Components
-===================================
+===================
+Database Components
+===================
 
 Software module (``sw_mod`` / ``MOD__``) and component inventory
 (``comp`` / ``COMP__``) for ``aquariumcontrol-database``.
