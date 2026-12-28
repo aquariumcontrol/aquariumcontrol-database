@@ -21,7 +21,10 @@ Level-2 software requirements (``sw_req``) for :need:`MOD__database`.
    ``aquariumcontrol-api``: ``version``, ``users``, ``data``,
    ``heating_stats``, ``refill_log``, ``feed_log``, ``balling_log``,
    ``heating_set_vals``, ``ventilation_set_vals``, ``balling_set_vals``,
-   ``schedule``, ``feed_profiles``, and ``feed_schedule``.
+   ``schedule``, ``feed_profiles``, and ``feed_schedule``. Each operational log
+   table (``refill_log``, ``feed_log``, and ``balling_log``) shall include an
+   ``aborted`` (``tinyint(1) NOT NULL DEFAULT 0``) column recording whether the
+   operation was interrupted prior to normal completion.
 
 .. sw_req:: Store Schema Compatibility Version Metadata
    :id: SW_REQ__database__version_table

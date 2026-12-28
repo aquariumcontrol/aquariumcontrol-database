@@ -89,7 +89,9 @@ Traceable Test Cases
    required tables (``version``, ``users``, ``data``, ``heating_stats``,
    ``refill_log``, ``feed_log``, ``balling_log``, ``heating_set_vals``,
    ``ventilation_set_vals``, ``balling_set_vals``, ``schedule``,
-   ``feed_profiles``, ``feed_schedule``) are created without errors, and verify
+   ``feed_profiles``, ``feed_schedule``) are created without errors — including
+   the ``aborted`` (``tinyint(1) NOT NULL DEFAULT 0``) column on
+   ``refill_log``, ``feed_log``, and ``balling_log`` — and verify
    ``aquariumcontrol-core`` startup table checks and ``aquariumcontrol-api``
    Hurl suites pass against the imported schema.
 

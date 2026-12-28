@@ -26,7 +26,8 @@ DROP TABLE IF EXISTS `balling_log`;
 CREATE TABLE `balling_log` (
   `timestamp` timestamp NOT NULL DEFAULT '1999-12-31 23:00:00' ON UPDATE current_timestamp(),
   `pump_id` int(11) NOT NULL,
-  `dosing_volume` float NOT NULL
+  `dosing_volume` float NOT NULL,
+  `aborted` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -82,7 +83,8 @@ DROP TABLE IF EXISTS `feed_log`;
 CREATE TABLE `feed_log` (
   `timestamp` timestamp NOT NULL DEFAULT '1999-12-31 23:00:00' ON UPDATE current_timestamp(),
   `feeder_on_time` float NOT NULL,
-  `profile_id` int(11) NOT NULL
+  `profile_id` int(11) NOT NULL,
+  `aborted` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -282,7 +284,8 @@ CREATE TABLE `refill_log` (
   `timestamp` timestamp NOT NULL DEFAULT '1999-12-31 23:00:00' ON UPDATE current_timestamp(),
   `duration` float DEFAULT NULL,
   `volume` float NOT NULL,
-  `error_code` int(11) NOT NULL
+  `error_code` int(11) NOT NULL,
+  `aborted` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
