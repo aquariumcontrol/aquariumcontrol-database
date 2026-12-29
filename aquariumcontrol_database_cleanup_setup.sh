@@ -25,23 +25,52 @@
 # Script to create scheduled MariaDB events for multiple tables.
 #
 # This script will:
-# 1. Use hardcoded configuration for each table's cleanup schedule.
-# 2. Connect to the MariaDB server using the `mysql` command-line client.
-# 3. Execute SQL commands to enable the event scheduler and create a
-#    unique cleanup event for each table.
+# 1. Prompt interactively for MariaDB connection credentials (default: root via
+#    local socket, database 'aquarium') so no passwords are stored in the file.
+# 2. Enable MariaDB's global event_scheduler (requires SUPER/EVENT privileges,
+#    which 'root' already has when run with sudo).
+# 3. Create daily recurring cleanup events for each configured log/telemetry table.
 #
-# This script requires no command-line input and is configured directly
-# within the script.
-#
-# IMPORTANT: This script requires the `mysql` client to be installed.
-# Ensure the MariaDB user has the necessary EVENT privileges.
+# IMPORTANT: Requires the `mysql` client to be installed.
 # ==============================================================================
 
-# --- Configuration ---
-# You must set these variables to match your MariaDB server setup.
-DB_USER="aquarium"
-DB_PASS="4w4umx7AzdAwCXi7"
-DB_NAME="aquarium"
+set -euo pipefail
+
+# --- Colors for output ---
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+DB_HOST="${DB_HOST:-localhost}"
+
+# --- Interactive Credentials Setup ---
+echo -e "${GREEN}--- Database Cleanup Event Setup ---${NC}"
+echo "Please provide MariaDB administrator credentials (needs SUPER and EVENT privileges)."
+echo "Press Enter to use defaults (Database: aquarium, User: root, Password: <empty>)."
+
+read -r -p "Database Name [aquarium]: " INPUT_DB
+DB_NAME="${INPUT_DB:-aquarium}"
+
+read -r -p "Database User [root]: " INPUT_USER
+DB_USER="${INPUT_USER:-root}"
+
+read -r -s -p "Database Password: " DB_PASS
+echo ""
+
+# Build base mysql command array (only pass -p when DB_PASS is non-empty)
+MYSQL_CMD=(mysql -h"$DB_HOST" -u"$DB_USER")
+if [ -n "$DB_PASS" ]; then
+    MYSQL_CMD+=("-p$DB_PASS")
+fi
+
+# Verify Credentials & Database Access
+echo "Verifying credentials..."
+if "${MYSQL_CMD[@]}" -D"$DB_NAME" -e "SELECT 1;" >/dev/null 2>&1; then
+    echo -e "${GREEN}Connection successful.${NC}"
+else
+    echo -e "${RED}Error: Unable to connect to MariaDB database '${DB_NAME}' as '${DB_USER}'.${NC}"
+    exit 1
+fi
 
 # Default column name to use for time-based cleanup if not specified otherwise.
 # (Matches 'timestamp' in balling_log, data, feed_log, refill_log)
@@ -55,43 +84,31 @@ TABLES_TO_CLEAN["data"]=30
 TABLES_TO_CLEAN["feed_log"]=90
 TABLES_TO_CLEAN["refill_log"]=60
 TABLES_TO_CLEAN["heating_stats"]=1000
-TIMESTAMP_COLUMN="timestamp"
 
 declare -A TABLE_COLUMNS
 TABLE_COLUMNS["heating_stats"]="date"
-
-# Check for required variables
-if [ -z "$DB_USER" ] || [ -z "$DB_PASS" ] || [ -z "$DB_NAME" ]; then
-    echo "Error: Missing MariaDB user, password, or database name."
-    echo "Please update the configuration variables at the top of the script."
-    exit 1
-fi
 
 # Build the dynamic SQL command using a here-document.
 # The `<<EOF` syntax allows for multiline strings.
 # Variables like TABLE_NAME and RETENTION_DAYS will be expanded by the shell.
 # We must use `DELIMITER $$` and `DELIMITER ;` to define the event block.
-# The `IF EXISTS` is a good practice to avoid errors if an event is re-created.
 SQL_COMMAND=$(cat <<EOF
 DELIMITER $$
 
 -- Enable the event scheduler to ensure events actually run
 SET GLOBAL event_scheduler = ON$$
 
-# Loop to drop existing events first
 $(for TABLE_NAME in "${!TABLES_TO_CLEAN[@]}"; do
     RETENTION_DAYS=${TABLES_TO_CLEAN[$TABLE_NAME]}
     EVENT_NAME="cleanup_old_${TABLE_NAME}_${RETENTION_DAYS}d"
-    echo "DROP EVENT IF EXISTS \`${EVENT_NAME}\`;"
+    echo "DROP EVENT IF EXISTS \`${EVENT_NAME}\`$$"
 done)
 
-# Loop to create new events
 $(for TABLE_NAME in "${!TABLES_TO_CLEAN[@]}"; do
     RETENTION_DAYS=${TABLES_TO_CLEAN[$TABLE_NAME]}
     EVENT_NAME="cleanup_old_${TABLE_NAME}_${RETENTION_DAYS}d"
-    
-    # Determine the correct column name for this table
-    if [ -n "${TABLE_COLUMNS[$TABLE_NAME]}" ]; then
+
+    if [ -n "${TABLE_COLUMNS[$TABLE_NAME]:-}" ]; then
         TARGET_COLUMN="${TABLE_COLUMNS[$TABLE_NAME]}"
     else
         TARGET_COLUMN="$DEFAULT_TIMESTAMP_COLUMN"
@@ -118,18 +135,17 @@ EOF
 echo "Attempting to create MariaDB events in database '${DB_NAME}'..."
 echo "--------------------------------------------------------"
 
-# The `<<<` is a "here string" that passes the SQL_COMMAND as standard input.
-# The `mysql` command is piped into `mysql` for execution.
-if echo "${SQL_COMMAND}" | mysql -u"${DB_USER}" -p"${DB_PASS}" "${DB_NAME}"; then
+if printf '%s\n' "${SQL_COMMAND}" | "${MYSQL_CMD[@]}" "${DB_NAME}"; then
     echo "--------------------------------------------------------"
-    echo "Success: MariaDB events have been created."
-    echo "To verify, connect to your MariaDB server and run: SHOW EVENTS;"
+    echo -e "${GREEN}Success: MariaDB events have been created.${NC}"
+    echo "To verify, connect to your MariaDB server and run: SHOW EVENTS FROM \`${DB_NAME}\`;"
 else
     echo "--------------------------------------------------------"
-    echo "Error: Failed to create MariaDB events. Check the following:"
-    echo " - MariaDB user credentials and permissions (user needs the EVENT privilege)."
-    echo " - The database, table, and column names are correct."
+    echo -e "${RED}Error: Failed to create MariaDB events.${NC} Check the following:"
+    echo " - MariaDB user '${DB_USER}' has SUPER and EVENT privileges (default 'root' via sudo has both)."
+    echo " - The database '${DB_NAME}', table, and column names are correct."
     echo " - MariaDB server is running and accessible."
+    exit 1
 fi
 
 exit 0
