@@ -78,6 +78,20 @@ ask_yes_no() {
     done
 }
 
+# Validate integer or decimal number (e.g. 24, 24.5, -1.5)
+is_number() {
+    [[ "$1" =~ ^-?[0-9]+([.][0-9]+)?$ ]]
+}
+
+# Floating-point comparisons using awk (no external 'bc' dependency required)
+float_gt() {
+    awk -v a="$1" -v b="$2" 'BEGIN { exit !(a + 0 > b + 0) }'
+}
+
+float_lt() {
+    awk -v a="$1" -v b="$2" 'BEGIN { exit !(a + 0 < b + 0) }'
+}
+
 # Check for Python and Bcrypt (Required for password requirement)
 check_dependencies() {
     if ! python3 -c "import bcrypt" 2>/dev/null; then
@@ -103,7 +117,12 @@ echo ""
 
 # Verify Credentials
 echo "Verifying credentials..."
-if mysql -h"$DB_HOST" -u"$DB_USER" -p"$DB_PASS" -e "exit" 2>/dev/null; then
+VERIFY_CMD=(mysql -h"$DB_HOST" -u"$DB_USER")
+if [ -n "$DB_PASS" ]; then
+    VERIFY_CMD+=("-p$DB_PASS")
+fi
+VERIFY_CMD+=("-e" "exit")
+if "${VERIFY_CMD[@]}" 2>/dev/null; then
     echo -e "${GREEN}Connection successful.${NC}"
 else
     echo -e "${RED}Error: Unable to connect to MariaDB with provided credentials.${NC}"
@@ -157,7 +176,7 @@ if ask_yes_no "Do you wish to configure users?"; then
             echo ""
             
             # Generate Bcrypt Hash using Python
-            HASH=$(python3 -c "import bcrypt; print(bcrypt.hashpw(b'$USER_PASS', bcrypt.gensalt()).decode('utf-8'))")
+            HASH=$(USER_PASS="$USER_PASS" python3 -c "import bcrypt, os; print(bcrypt.hashpw(os.environ['USER_PASS'].encode('utf-8'), bcrypt.gensalt()).decode('utf-8'))")
             
             # Insert or Update
             if [ "$USER_EXISTS" -gt 0 ]; then
@@ -236,9 +255,13 @@ if ask_yes_no "Do you wish to configure Heating Set Values?"; then
         read -p "Enter Heating Switch ON Temp (°C): " HEAT_ON
         read -p "Enter Heating Switch OFF Temp (°C): " HEAT_OFF
 
-        # Check strict condition
-        # Using bc for float comparison
-        if (( $(echo "$HEAT_OFF > $HEAT_ON" | bc -l) )); then
+        if ! is_number "$HEAT_ON" || ! is_number "$HEAT_OFF"; then
+            echo -e "${YELLOW}Error: Please enter valid numeric temperatures (e.g. 24 or 24.5).${NC}"
+            continue
+        fi
+
+        # Check strict condition using awk (works without bc)
+        if float_gt "$HEAT_OFF" "$HEAT_ON"; then
             exec_sql "INSERT INTO heating_set_vals (heating_switch_on_temp, heating_switch_off_temp) VALUES ($HEAT_ON, $HEAT_OFF);"
             echo "Heating values saved."
             break
@@ -268,8 +291,13 @@ if ask_yes_no "Do you wish to configure Ventilation Set Values?"; then
         read -p "Enter Ventilation Switch ON Temp (°C): " VENT_ON
         read -p "Enter Ventilation Switch OFF Temp (°C): " VENT_OFF
 
-        # Check strict condition
-        if (( $(echo "$VENT_OFF < $VENT_ON" | bc -l) )); then
+        if ! is_number "$VENT_ON" || ! is_number "$VENT_OFF"; then
+            echo -e "${YELLOW}Error: Please enter valid numeric temperatures (e.g. 26 or 25.5).${NC}"
+            continue
+        fi
+
+        # Check strict condition using awk (works without bc)
+        if float_lt "$VENT_OFF" "$VENT_ON"; then
             exec_sql "INSERT INTO ventilation_set_vals (ventilation_switch_on_temp, ventilation_switch_off_temp) VALUES ($VENT_ON, $VENT_OFF);"
             echo "Ventilation values saved."
             break
